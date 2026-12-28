@@ -13,7 +13,7 @@ const jama=(r,e,L)=>r.left<8||r.right>innerWidth-8||r.top<(($('.mt-obi')?.getBou
 const moji=e=>[...$$('h1,h2,h3,p,.hana b',e).filter(x=>!x.classList.contains('koe1')&&!x.closest('.kawari')&&x.offsetWidth>2&&mieru(x)).map(x=>{const r=document.createRange();r.selectNodeContents(x);return r.getBoundingClientRect()})];
 const iu=(e,t,x,y,L)=>{if(!e||ima>=0)return false;e.textContent=t;const w=e.offsetWidth,h=e.offsetHeight,o=e.parentNode.getBoundingClientRect(),X=Math.max(12,Math.min(innerWidth-w-12,x-w/2)),Y=y-h;if(jama({left:X,right:X+w,top:o.top+Y,bottom:o.top+Y+h},e,L))return false;damaru();e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;e.classList.add('on');clearTimeout(iu.t);iu.t=setTimeout(()=>e.classList.remove('on'),2000);return true};
 /* 冒頭 */
-const h0=$('#hw0'),k0=tb&&$('.koe1',tb),DARE=[['kiku','葉っぱをかむ音。ごはん中かな。'],['shiraberu','葉っぱのうら、べつの緑だ。'],['yomu','きのうより、ひとつ葉が多い！'],['tsukau','つぎは、なにをつくろう。'],['shiraberu','この白、白だけで三つある。']];let dn=0,w=0;
+const h0=$('#hw0'),k0=tb&&$('.koe1',tb),DARE=[['kiku','葉っぱをかむ音。ごはん中かな。'],['yomu','きのうより、ひとつ葉が多い！']];let dn=0,w=0;
 if(h0)h0.onclick=e=>{window.__minna?.();const r=e.detail?window.__dare?.(e.clientX,e.clientY+scrollY):null,p=r?[e.clientX,e.clientY]:window.__koe||[innerWidth/2,innerHeight*.7],i=r?K.findIndex(k=>k.id===r.k):-1;ima>=0&&(i<0||i===ima)?moto():hello(i<0?AO:i,p[0],p[1],tb)};
 /* 碧の頭の上の「碧に話しかける」。押すと碧の世界へ、もう一度で元へ */
 const b0=$('#aoi'),b1=$('#kobitachi .hana'),AO=Math.max(0,K.findIndex(k=>k.id==='aoi'));if(b0)b0.onclick=()=>{if(ima>=0)return moto();const p=window.__koe||[innerWidth/2,innerHeight*.7];window.__minna?.();hello(AO,p[0],p[1],tb)};
@@ -33,8 +33,8 @@ let ut='';addEventListener('keydown',e=>{if(e.key==='Escape')return moto();if(!t
 /* 帯：下へ読むときは隠れ、戻ると出る。章を離れたら、景色もことばも元に戻る */
 const ob=$('.mt-obi');let sy=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(ba&&naka(ba)<.6)moto();if(Math.abs(y-sy)<6)return;if(y>40)damaru();ob.classList.toggle('kakure',y>sy&&y>140&&!$('#mt-nav').classList.contains('aku'));ob.classList.toggle('ue',y<40);sy=y},{passive:true});ob.classList.toggle('ue',sy<40);
 /* 札の動画：見えている間だけ。音なし */
-if(!yasumu){const io=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:s})=>{if(s){if(!v.src){v.src=v.dataset.v;v.onplaying=()=>v.classList.add('on')}v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.35});$$('video[data-v]').forEach(v=>io.observe(v))}
+if(!yasumu){const io=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:s})=>{if(s){if(!v.src){v.src=matchMedia('(max-width:760px)').matches&&v.dataset.vs||v.dataset.v;v.onplaying=()=>v.classList.add('on')}v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.35});$$('video[data-v]').forEach(v=>io.observe(v))}
 /* ふちのこびっと：近づいたら読み、見えている間だけ動く */
-{const io=new IntersectionObserver(l=>l.forEach(({target:e,isIntersecting:s})=>{if(s&&e.dataset.b){e.style.backgroundImage=`url(${e.dataset.b})`;delete e.dataset.b}e.classList.toggle('iru',s)}),{rootMargin:'240px'});$$('.ko_').forEach(e=>io.observe(e))}
+{const io=new IntersectionObserver(l=>l.forEach(({target:e,isIntersecting:s})=>{if(s&&e.dataset.b){e.style.setProperty('--b',`url(${new URL(e.dataset.b,document.baseURI)})`);delete e.dataset.b}e.classList.toggle('iru',s)}),{rootMargin:'240px'});$$('.ko_').forEach(e=>io.observe(e))}
 let au,ab;for(const b of $$('[data-a]'))b.onclick=()=>{au||=new Audio();const o=ab===b&&!au.paused;$$('[data-a]').forEach(x=>x.classList.remove('naru'));if(o)return au.pause();if(ab!==b){ab=b;au.src=b.dataset.a}au.onended=()=>b.classList.remove('naru');b.classList.add('naru');au.play().catch(()=>b.classList.remove('naru'))};
 })();
