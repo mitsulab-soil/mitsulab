@@ -247,3 +247,7 @@ body.iri #hajime{padding-top:clamp(72px,10svh,110px)}body.iri #hajime>header{mar
 @media(min-width:1181px){.hondana.yon{--p:clamp(10px,1.3vw,20px)}.hondana.yon>li:nth-child(n){width:calc((100% - 3*var(--g))/4)}.hondana.yon>li:nth-child(n) .ga::after{left:calc(-1*var(--p) - var(--g)/2);right:calc(-1*var(--p) - var(--g)/2)}.hondana.yon>li:first-child .ga::after{left:calc(-1*var(--p))}.hondana.yon>li:last-child .ga::after{right:calc(-1*var(--p))}}
 @media(min-width:761px) and (max-width:1180px){.hondana.yon{width:min(760px,100vw - 2*var(--yo))}.hondana.yon>li:nth-child(n){width:calc((100% - var(--g))/2)}.hondana.yon>li:nth-child(odd) .ga::after{left:calc(-1*var(--p));right:calc(-1*var(--p) - var(--g)/2)}.hondana.yon>li:nth-child(even) .ga::after{left:calc(-1*var(--p) - var(--g)/2);right:calc(-1*var(--p))}}
 .hondana.yon>li:nth-child(4){--kk:-60px}
+
+/* 冒頭の一行（2026-12-29 本人） */
+#tobira .shin{margin:14px 0 0;font:600 clamp(24px,2.5vw,40px)/1.5 var(--min);letter-spacing:.08em;text-shadow:0 0 3px #0a0b09cc,0 1px 12px #0a0b09cc,0 0 28px #0a0b0999}
+@media(max-width:760px){#tobira .shin{font-size:21px;letter-spacing:.04em;margin-top:10px}}
