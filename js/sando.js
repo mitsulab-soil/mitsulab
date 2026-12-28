@@ -1,6 +1,6 @@
 /* © mitsulab. 頁を貫く、一本の写実の参道。
    こびっとに「Hello world!」と話しかけると、声が奥へ伝わり、届いたところから、その子の受け取り方に変わる */
-(()=>{const $=(s,r=document)=>r.querySelector(s),R=document.documentElement,yasumu=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(()=>{const NE=new URL('..',document.currentScript.src).href;const $=(s,r=document)=>r.querySelector(s),R=document.documentElement,yasumu=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c=document.createElement('canvas');c.id='sando';c.setAttribute('aria-hidden','true');const gl=c.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
 if(!gl){R.classList.add('hira');window.SANDO={hello(){},modoru(){}};return}
 document.body.prepend(c);
@@ -75,7 +75,7 @@ const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_S
 const u={};for(const n of['V','r','T','X','Kg','Yk','Sp','Bk','A','K','O','M','Q','C0','D0','C1','D1'])u[n]=gl.getUniformLocation(p,n);const va=gl.createVertexArray();gl.bindVertexArray(va);
 /* 画と奥行き */
 const tex=b=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);for(const[a,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.generateMipmap(gl.TEXTURE_2D);return t};
-const E={};const yomu=async n=>{if(E[n])return;E[n]={};const g=async f=>createImageBitmap(await(await fetch(f)).blob()),k=SP?'sp':'pc';const[a,d]=await Promise.all([g(`img/${n}_${SP?'sp_900.avif':'pc_2160.avif'}`).catch(()=>g(`img/${n}_${SP?'sp_600':'pc_1440'}.webp`)),g(`img/oku/${n}_${k}.webp`)]);E[n]={b:a.width/a.height,c:tex(a),d:tex(d),ok:1};a.close();d.close();ugo=1};
+const E={};const yomu=async n=>{if(E[n])return;E[n]={};const g=async f=>createImageBitmap(await(await fetch(f)).blob()),k=SP?'sp':'pc';const[a,d]=await Promise.all([g(NE+`img/${n}_${SP?'sp_900.avif':'pc_2160.avif'}`).catch(()=>g(NE+`img/${n}_${SP?'sp_600':'pc_1440'}.webp`)),g(NE+`img/oku/${n}_${k}.webp`)]);E[n]={b:a.width/a.height,c:tex(a),d:tex(d),ok:1};a.close();d.close();ugo=1};
 let W=0,H=0,r=1,ugo=1,hi=1;const nao=()=>{const w=innerWidth;if(!SP||w!==W||!H)H=SP?Math.max(innerHeight,c.offsetHeight||0):innerHeight;W=w;r=Math.min(SP?2:1.5,devicePixelRatio||1)*hi;c.width=Math.round(W*r);c.height=Math.round(H*r);gl.viewport(0,0,c.width,c.height);ugo=1};
 nao();addEventListener('resize',nao);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);
@@ -88,12 +88,12 @@ const ari=()=>{const b=E.hare?.b||(SP?.5:1.6),k=Math.max(W/b,H);return[(W-b*k)/2
 let px=0,py=0,qx=0,qy=0;addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;sawa=performance.now();if(e.pointerType==='touch')return;px=e.clientX/W-.5;py=e.clientY/H-.5},{passive:true});let sawa=-1e9,gx=0,gy=0;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 yomu('hare').catch(e=>console.warn(e));setTimeout(()=>yomu('yuu').catch(()=>{}),900);
-const T0=$('#hajime'),T1=$('#tobira'),T2=$('#kobitachi'),T3=$('#kotoba');let bk=0,mae='',mt=0,oso=16,haya=0,ck=0,kage=0,yk=0,xx=0,kz=0;
+const T0=$('#hajime'),T1=$('#tobira'),T2=$('#kobitachi'),T3=$('#kaihatsu');let bk=0,mae='',mt=0,oso=16,haya=0,ck=0,kage=0,yk=0,xx=0,kz=0;
 const wa=n=>{requestAnimationFrame(wa);if(document.hidden){mt=0;return}const dt=mt?Math.min(60,n-mt):16;mt=n;if(!E.hare?.ok)return;if(!R.classList.contains('deta'))R.classList.add('deta');
  qx+=(px-qx)*.06;qy+=(py-qy)*.06;const vh=H,r1=T1?T1.getBoundingClientRect():{top:-9e3,bottom:-9e3},r2=T2?T2.getBoundingClientRect():{top:-9e3,bottom:-9e3};
- const su=cl(-r1.top/vh,0,9),yo=ss(.98,.35,r2.bottom/vh);/* 読むところに入った深さ */const st=1-Math.min(1,Math.abs(r2.top)/vh*1.4);
- if(T1)T1.style.setProperty('--k',ss(.52,.06,su).toFixed(3)),T1.style.setProperty('--y',Math.max(0,-r1.top).toFixed(1)+'px');if(T2){const a=Math.abs(r2.top)/vh;T2.style.setProperty('--k',ss(.42,.05,a).toFixed(3));T2.style.setProperty('--y',(-r2.top).toFixed(1)+'px')}const mo=(a,b,k)=>a+(b-a)*(1-Math.exp(-dt/1000*k));const rh=T0?T0.getBoundingClientRect():{top:9e3,bottom:9e3},ha=ss(.8,.25,rh.top/vh)*ss(.12,.62,rh.bottom/vh);kage=T1?.62*yo+(m1?.40*ha*(1-yo):0):.62;yk=0;bk=T1?ss(.92,.34,rh.top/vh)*(1-yo):0;xx=E.yuu?.ok?yo:0;kz=yasumu?0:yo*(.10+.30*(1-Math.exp(-Math.max(0,scrollY-(T3?.offsetTop||0))/vh*.12)));
- const ta=RAD(n),yu=ta<34&&m0!==m1;if(!yu)m0=m1;const ugoku=yu||m1||(bk>0&&!yasumu);const k=[qx.toFixed(3),qy.toFixed(3),kage.toFixed(3),yk.toFixed(3),xx.toFixed(3),kz.toFixed(3),bk.toFixed(3),W,H,E.yuu?.ok].join();if(!ugoku&&!ugo&&k===mae)return;mae=k;ugo=0;
+ const su=cl(-r1.top/vh,0,9),yo=T1?ss(.95,.3,r1.bottom/vh):1;/* 読むところに入った深さ */const st=0;
+ if(T1)T1.style.setProperty('--k',ss(.62,.2,su).toFixed(3));const mo=(a,b,k)=>a+(b-a)*(1-Math.exp(-dt/1000*k));const rh=T0?T0.getBoundingClientRect():{top:9e3,bottom:9e3},ha=ss(.8,.25,rh.top/vh)*ss(.12,.62,rh.bottom/vh);kage=T1?.62*yo+(m1?.40*ha*(1-yo):0):.62;yk=0;bk=0;xx=E.yuu?.ok?yo:0;kz=yasumu?0:yo*(.10+.30*(1-Math.exp(-Math.max(0,scrollY-(T3?.offsetTop||0))/vh*.12)));
+ if((m0||m1)&&(!T1||r1.bottom<vh*.62)){m0=m1=0;kt=-1e9;R.classList.remove('kawatta')}const ta=RAD(n),yu=ta<34&&m0!==m1;if(!yu)m0=m1;const ugoku=yu||m1||(bk>0&&!yasumu);const k=[qx.toFixed(3),qy.toFixed(3),kage.toFixed(3),yk.toFixed(3),xx.toFixed(3),kz.toFixed(3),bk.toFixed(3),W,H,E.yuu?.ok].join();if(!ugoku&&!ugo&&k===mae)return;mae=k;ugo=0;
  const a=ari();if(n-sawa>2600){gx=mo(gx,W*(.5+.30*Math.sin(n/2300)),1.6);gy=mo(gy,H*(.40+.14*Math.sin(n/1700)),1.6)}else{gx=mo(gx,lx,9);gy=mo(gy,ly,9)}
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(p);gl.bindVertexArray(va);gl.uniform2f(u.V,W,H);gl.uniform1f(u.r,r);gl.uniform1f(u.T,yasumu?3:n/1000%3600);gl.uniform1f(u.X,xx);gl.uniform1f(u.Kg,kage);gl.uniform1f(u.Yk,yk);gl.uniform1f(u.Bk,bk);gl.uniform1f(u.Sp,SP?1:0);gl.uniform4f(u.A,...a);const s=yasumu?0:1;gl.uniform3f(u.K,qx*.022*s,qy*.010*s,kz);gl.uniform4f(u.O,ox,oy,oz,ta);gl.uniform2i(u.M,m0,m1);gl.uniform4f(u.Q,(gx-a[0])/a[2],(gy-a[1])/a[3],1-yo-st*(1-yo),1-st);
  const t=[E.hare,E.yuu?.ok?E.yuu:E.hare];gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t[0].c);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t[0].d);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t[1].c);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t[1].d);gl.uniform1i(u.C0,0);gl.uniform1i(u.D0,1);gl.uniform1i(u.C1,2);gl.uniform1i(u.D1,3);gl.drawArrays(gl.TRIANGLES,0,3);

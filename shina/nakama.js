@@ -1,10 +1,10 @@
-/* こびっとたち：小人を歩かせる・転ばせる・のぞかせる（2026-12-23。2026-12-24 から立体。形は mori/kobito.bin、作り方は 09_Auto/scripts/machi/kobito.py。
-   WebGL2 が使えないときだけ、もとの絵 mori/nk/<名>.webp で動く）
+/* こびっとたち：小人を歩かせる・転ばせる・のぞかせる（2026-12-23。2026-12-24 から立体。形は moku/kobito.bin、作り方は 09_Auto/scripts/machi/kobito.py。
+   WebGL2 が使えないときだけ、もとの絵 moku/nk/<名>.webp で動く）
    立ち姿 <div class="tachi" data-k="tsugi"></div>（置いた枠いっぱいに、その子と小道具）
    置き場 <div class="niwa" data-nk="tsugi gen" data-mono="zairyo:18 cedar:80"></div>
-   のぞき <span class="nozoki" data-k="yuzu" data-from="left"></span>  絵は mori/nk/<名>.webp（240pxのコマを12列3段） */
+   のぞき <span class="nozoki" data-k="yuzu" data-from="left"></span>  絵は moku/nk/<名>.webp（240pxのコマを12列3段） */
 (()=>{'use strict';
-const NE=(document.currentScript&&document.currentScript.src||'').replace(/nakama\.js.*$/,'')+'mori/nk/';
+const NE=(document.currentScript&&document.currentScript.src||'').replace(/nakama\.js.*$/,'')+'moku/nk/';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,R=Math.random,pick=a=>a[R()*a.length|0],clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const N={tsugi:['ツギ','hito',['ようこそ、杜へ。','こっち、こっち。','この板、運んできます。'],'first','はじめまして図鑑'],
 gen:['ゲン','hito',['木は、急がせると割れる。','ほぞの具合、どうだい。','よし、組むか。'],'jobs','おしごと図鑑'],

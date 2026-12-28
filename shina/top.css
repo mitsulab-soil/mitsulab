@@ -40,7 +40,7 @@
 .dai{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 5vw;align-items:end;margin:0 var(--yoko)}
 .dai p{font-size:16px;line-height:2.05}.dai a{font-size:15px}
 /* 棚：檜の板1枚。上をこびっとが歩く */
-.tana{position:relative}.ita{display:block;position:relative;z-index:1;height:4.536vw;background:url(mori/koubou/tana-pc.webp) 50% 0/100% 100%}
+.tana{position:relative}.ita{display:block;position:relative;z-index:1;height:4.536vw;background:url(moku/koubou/tana-pc.webp) 50% 0/100% 100%}
 .kobo .tana .niwa{--t:clamp(112px,8.6vw,170px);--g:20px;position:relative;z-index:3;height:calc(var(--t)*.95);margin-bottom:calc(-20px - 1.15vw)}
 /* つるした札 */
 .yoto{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:0 44px;margin:0 var(--yoko)}.yoto+.yoto{margin-top:64px;padding-top:56px;border-top:1px solid var(--sen)}
@@ -132,7 +132,7 @@
  .iu>span{font-size:13px;padding:5px 13px 7px}.zz i{font-size:16px}
  .dai{grid-template-columns:1fr;gap:12px}.dai p{font-size:15px;line-height:1.95}
  /* 棚と、つるした札 */
- .ita{height:11.807vw;background-image:url(mori/koubou/tana-sp.webp)}
+ .ita{height:11.807vw;background-image:url(moku/koubou/tana-sp.webp)}
  .kobo .tana .niwa{--t:clamp(110px,31vw,170px);--g:16px;margin-bottom:calc(-16px - 3.4vw)}
  .yoto{margin-inline:16px}.yoto+.yoto{margin-top:36px;padding-top:32px}.yoto-m{padding-top:22px!important}.yoto+.yoto .yoto-m{padding-top:0!important}.yoto-m .tachi{flex:0 0 76px;width:76px;height:92px;margin:0 0 0 -8px}.mori.kobo .yoto-m h3{font-size:25px}.yoto-m p{margin-top:2px!important;font-size:14px;line-height:1.8}.yoto-m p b{font-size:15px}.mori .tsuri{gap:0 12px}
  .mori.kobo main .tsuri a{border-radius:15px;height:100%}

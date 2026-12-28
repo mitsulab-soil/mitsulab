@@ -71,7 +71,7 @@ class Butai{
 /* ── 「に」を塗る：色ちがいの2枚を、塗り終えた所まで重ねる */
 class Nuri{
  constructor(b,k,waku){this.b=b;this.p=.5;this.iro=1;const c=this.cv=document.createElement('canvas');c.className='nuri';c.setAttribute('aria-hidden','true');const[x0,x1,y0,y1]=waku;c.style.cssText=`left:${x0*100}%;width:${(x1-x0)*100}%;bottom:${y0*100}%;height:${(y1-y0)*100}%`;b.cv.before(c);this.y0=y0*b.HU+b.V0;this.y1=y1*b.HU+b.V0;this.xw=(x1-x0)*b.WU;
-  this.D=[...Array(9)].map((_,i)=>({x:(i+.25+R()*.5)/9,w:.018+R()*.014,l:2+R()*6}));this.im=[0,1].map(i=>{const m=new Image;m.src=`mori/koubou/ni-${k}-${i}.webp`;return m});Promise.all(this.im.map(m=>m.decode())).then(()=>{c.width=this.im[0].width;c.height=this.im[0].height;this.cx=c.getContext('2d');this.kaku()}).catch(()=>{})}
+  this.D=[...Array(9)].map((_,i)=>({x:(i+.25+R()*.5)/9,w:.018+R()*.014,l:2+R()*6}));this.im=[0,1].map(i=>{const m=new Image;m.src=`moku/koubou/ni-${k}-${i}.webp`;return m});Promise.all(this.im.map(m=>m.decode())).then(()=>{c.width=this.im[0].width;c.height=this.im[0].height;this.cx=c.getContext('2d');this.kaku()}).catch(()=>{})}
  /* いま塗っている高さ（z） */
  get z(){return this.b.F2+(1-this.p)*(this.b.SZ+3)}
  kaku(){const c=this.cx;if(!c)return;const W=this.cv.width,H=this.cv.height,e=8,[a,b]=[this.im[1-this.iro],this.im[this.iro]];c.clearRect(0,0,W,H);c.drawImage(a,0,0);if(this.p>0){const y=(1-(this.z*CT+.6-this.y0)/(this.y1-this.y0))*H,k=H/(this.y1-this.y0);c.save();c.beginPath();c.moveTo(0,-2);for(let i=0;i<=W;i+=2){const x=i/W;let q=1.1*sin(x*19+this.iro*2)+.6*sin(x*47);for(const d of this.D){const r=(x-d.x)/d.w;if(abs(r)<1)q+=d.l*min(1,this.p*3)*sqrt(1-r*r)}c.lineTo(i,y+q*k*.55)}c.lineTo(W,-2);c.closePath();c.clip();c.drawImage(b,0,0);c.restore()}
@@ -88,7 +88,7 @@ const J=EN?{ori:['This way, this way.','Easy… easy.'],age:'And up she goes.',m
 /* ── 配役 */
 const KOUBOU={
  kumu(b,sp){Object.assign(b,sp?{WU:172,HU:264,V0:-58,F1:69,F2:17,SZ:37,s:.92}:{WU:408,HU:222,V0:-33,F1:86,F2:17,SZ:54,s:1});const{F1,F2}=b,kk=sp?'sp':'pc';
-  b.kt=null;RT.kata(`mori/koubou/kata-${kk}.webp`).then(t=>{if(b.k===sp){b.kt=t;b.on&&b.egaku()}}).catch(()=>{});
+  b.kt=null;RT.kata(`moku/koubou/kata-${kk}.webp`).then(t=>{if(b.k===sp){b.kt=t;b.on&&b.egaku()}}).catch(()=>{});
   b.el.querySelectorAll('.nuri').forEach(e=>e.remove());const nu=b.nuri=new Nuri(b,kk,sp?[728/1118,1040/1118,476/1716,744/1716]:[1788/2448,2148/2448,286/1332,658/1332]);
   /* 塗る二人。塗り終えると全員でよろこび、しばらくして、別の色にしたくなる */
   const lx=sp?66:148,ly=-17,lh=sp?31:46,ld=13;

@@ -1,6 +1,6 @@
 # mitsulab
 
-Hello world! 世界を、もうひとつ。世界の受け取り方を拡張する、環世界の研究所 mitsulab のホームページです。
+Hello world! 世界を、もうひとつ。環世界の拡張に取り組む研究所 mitsulab のホームページです。
 
 https://mitsulab-soil.github.io/mitsulab/
 

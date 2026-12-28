@@ -1,4 +1,4 @@
-/* ホームページ制作のページだけの装い（2026-12-25）。mori.css・tana.css のあとに読む。PCとスマホは、別の組みにする */
+/* ホームページ制作のページだけの装い（2026-12-25）。moku.css・tana.css のあとに読む。PCとスマホは、別の組みにする */
 .tana{--maru:"Zen Old Mincho","Hiragino Mincho ProN",sans-serif}
 .tana main :is(h1,h2,h3),.mo-fuda b{font-family:var(--maru)!important;font-weight:700!important;letter-spacing:.02em}
 .hp-atama .nw{white-space:nowrap}.hp-atama .pending{opacity:1!important;transform:none!important}.tana .mk-service-tabs{background:#ffc63f}

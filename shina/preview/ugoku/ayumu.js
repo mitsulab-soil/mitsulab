@@ -1,5 +1,5 @@
 /* 歩：スクロールした分だけ、案内役が道を歩く。朝から夜へ */
-(async()=>{'use strict';const{$,$$,clamp,mix}=U,st=$('#butai'),nk=document.body.dataset.nk.split(' '),NE='../mori/nk/';
+(async()=>{'use strict';const{$,$$,clamp,mix}=U,st=$('#butai'),nk=document.body.dataset.nk.split(' '),NE='../moku/nk/';
 st.innerHTML='<div class="hosi"></div><div class="hi"></div><div class="yama"></div><div class="yama"></div><div id="oku"></div>';const mi=document.createElement('div');mi.id='michi';mi.setAttribute('aria-hidden','true');mi.innerHTML='<div class="zi"></div>';document.body.insertBefore(mi,document.querySelector('.ft'));
 const yama=[...st.querySelectorAll('.yama')],zi=mi.firstChild,hosi=st.firstChild,hi=st.children[1];
 const oka=(c,a)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'><path fill='${c}' d='M0 300V${a[0]}C150 ${a[1]} 250 ${a[2]} 400 ${a[3]}S650 ${a[4]} 800 ${a[5]}S1050 ${a[1]+40} 1200 ${a[0]}V300Z'/></svg>`)}")`;
