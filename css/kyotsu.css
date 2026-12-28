@@ -26,7 +26,7 @@ html:has(.mt-obi){scroll-padding-top:72px}
 .mt-soko nav a{display:flex;align-items:center;min-height:44px}
 .mt-soko nav a:hover{text-decoration:underline;text-underline-offset:.35em}
 .mt-c{margin:40px 0 0;font-size:14px}
-@media(max-width:1000px){
+@media(max-width:1120px){
  .mt-obi{height:62px}html:has(.mt-obi){scroll-padding-top:62px}
  .mt-na{font-size:25px}.mt-na img{width:32px;height:32px}
  .mt-men{display:inline-flex}.mt-obi nav{display:none}

@@ -77,8 +77,8 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.7em;
 .m-s8-wsl{list-style:none!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:40px}.m-s8-wsl>li>img{width:100%}
 .m-sk23,.m-five42,.m-routes10{margin-top:20px}.m-ref20{display:block}.m-nw{white-space:normal}
 .fk-tsugi{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin-top:100px;border-top:1px solid var(--sen);padding-top:20px}
-@media(min-width:1001px) and (max-width:1240px){.mt-obi.sukashi nav{gap:14px;font-size:14px}}
-@media(max-width:1000px){.mt-obi.sukashi{height:66px}.mt-obi.sukashi nav.aku{background:#171914;box-shadow:none}.mt-koe{order:0;margin:0 0 0 auto}.mt-obi.sukashi .mt-men{margin-left:8px}}
+@media(min-width:1121px) and (max-width:1240px){.mt-obi.sukashi nav{gap:14px;font-size:14px}}
+@media(max-width:1120px){.mt-obi.sukashi{height:66px}.mt-obi.sukashi nav.aku{background:#171914;box-shadow:none}.mt-koe{order:0;margin:0 0 0 auto}.mt-obi.sukashi .mt-men{margin-left:8px}}
 @media(max-width:760px){.s{display:inline}body{font-size:16.5px;line-height:1.95}
 .hw{min-height:58px;padding:0 24px;font-size:20px}.koe1{white-space:normal;width:max-content;max-width:78vw;text-align:center;font-size:18px}
 .mt-koe{font-size:14px;padding:0 11px}.cat{font-size:32px;line-height:1.45;letter-spacing:.06em}#tobira .shita{gap:10px}#tobira .shita p{font-size:16.5px}
@@ -168,7 +168,7 @@ a.fuda .ga img,a.fuda .ga video{transition:filter .25s,opacity .5s}a.fuda:hover 
 
 /* 話しかける：頭の上の小さな字と、本人へつながる細い線 */
 .hana{border:0;background:none;padding:0 14px;min-height:44px;min-width:44px;white-space:nowrap;pointer-events:auto;font:500 17px/1 var(--min);letter-spacing:.08em;text-shadow:0 0 3px #0a0b09,0 1px 8px #0a0b09e6,0 0 22px #0a0b09b3}.hana b{font-weight:500;padding-bottom:3px;border-bottom:1px solid #fbf7ec99;transition:border-color .2s}.hana:hover b{border-color:#fbf7ec}
-#aoi{position:absolute;left:0;top:0;z-index:5;margin-top:-44px;padding:0 14px 7px;height:44px;display:flex;align-items:flex-end;opacity:0;transition:opacity .5s}#aoi.iru{opacity:1}#aoi::after{content:"";position:absolute;left:50%;top:100%;height:var(--h,14px);border-left:1px solid #fbf7ecd9}
+#aoi{position:absolute;left:0;top:0;z-index:5;margin-top:-44px;padding:0 10px 15px;height:44px;display:flex;align-items:flex-end;opacity:0;transition:opacity .5s}#aoi.iru{opacity:1}#aoi::after{content:"";position:absolute;left:50%;top:calc(100% - 12px);pointer-events:none;height:var(--h,12px);border-left:1px solid #fbf7ecd9}
 #tobira .shita p{font-size:clamp(15px,1.1vw,18px)}.kawatta #tobira .shita{opacity:1;visibility:visible}.kawatta #tobira .shita p{opacity:0}#tobira .kawari>div{display:none}#tobira .shita{pointer-events:none;gap:4px}
 .sousa .hana{position:absolute;left:50%;top:calc(50% + 64px);translate:-50% 0;font-size:18px}@media(max-width:760px){.sousa .hana{top:calc(50% + 60px)}}
 #tobira .kawari .ka{font-size:clamp(21px,2vw,31px);line-height:1.4}#tobira .kawari .kn{font-size:15px;line-height:1.4}#tobira .kawari .kb_{font-size:15px;line-height:1.55}#tobira .kawari .kb_ small{font-size:12.5px}
@@ -186,5 +186,5 @@ a.fuda .ga img,a.fuda .ga video{transition:filter .25s,opacity .5s}a.fuda:hover 
 
 /* V28：冒頭は、題と説明の二つだけ */
 #tobira .na{top:clamp(88px,12.5svh,132px)}#tobira .fuku{margin-top:10px;text-shadow:0 0 3px #0a0b09cc,0 1px 10px #0a0b09cc,0 0 26px #0a0b0999}#tobira .cat{text-shadow:0 0 4px #0a0b0999,0 2px 16px #0a0b09b3,0 0 40px #0a0b0980}
-@media(max-width:760px){#tobira .fuku{font-size:17.5px;line-height:1.75;letter-spacing:.04em}}
+@media(max-width:760px){#tobira .fuku{font-size:17.5px;line-height:1.75;letter-spacing:.04em}#tobira .cat{font-size:min(32px,8.5vw);white-space:nowrap}}
 .kiru .ga{height:126%}.koi .fuda::before{background:linear-gradient(to top,#0a0d0cf2,#0a0d0cf0 34%,#0a0d0cb0 46%,#0a0d0c00 62%)}
