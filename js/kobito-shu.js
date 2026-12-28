@@ -83,7 +83,20 @@ Tsubu.prototype.o_=function(x,y,z,c){this.o(x,y,z,c);return this};
 /* 身につける物・持ち物。これも同じ粒 */
 const KN='efe4d0',PO='c98a45',PO2='a7682f',KK='5b351f',CE='a4552d',CE2='7d3a1c',GO='f6f3ec',NO='1d2320';
 const KU='39434b';
+/* 積み石：題字のブロックと同じ色。一粒ずつ少しちがい、かどは一粒欠ける */
+const IS=['e9d8b3','e2cfa6','eddcba','dcc89e'],isi=(x,y,z)=>IS[(((x+31)*73856093^(y+31)*19349663^(z+31)*83492791)>>>0)%97%4],HO2='5d4429',WK=mura('a3957a','988a70','ad9f84');
+const JIK={H:['10001','10001','10001','11111','10001','10001','10001'],e:['01110','10001','11111','10000','01110'],l:['10','10','10','10','10','10','01'],o:['01110','10001','10001','10001','01110'],w:['10001','10001','10101','10101','01010'],r:['10110','11001','10000','10000','10000'],d:['00001','00001','01101','10011','10001','10001','01111'],k:['1','1','1','1','1','','1']};
+/* 合言葉の石：13 粒角。字は一粒ほりこむ（k＝!） */
+const ishiJ=g=>t=>{const W=Math.max(...g.map(r=>r.length)),S=new Set;g.forEach((r,j)=>[...r].forEach((v,i)=>v==='1'&&S.add((i-(W>>1))+','+(9-j-(7-g.length)))));return t.b(-6,0,-3,13,13,6,(x,y,z)=>{const e=(Math.abs(x)===6)+(y===0||y===12)+(z===-3||z===2);if(e>2)return undefined;if(z===2&&S.has(x+','+y))return undefined;if(z===1&&S.has(x+','+y))return HO2;return isi(x,y,z)})};
+/* 枠：一つぶんのくぼみ。tate＝縦に積む（PC） yoko＝横にならべる（スマホ） */
+const waku=(w,h)=>t=>t.b(-(w>>1),0,-3,w,h,5,(x,y,z)=>{const a=Math.abs(x)<=6,b=y>=(h-13>>1)&&y<(h-13>>1)+13;return a&&b?(z>-2?undefined:'6d614c'):WK(x,y,z)});
 export const MONO={
+ ...Object.fromEntries(Object.entries(JIK).map(([k,g])=>['ishi_'+k,ishiJ(g)])),waku_t:waku(17,15),waku_y:waku(15,17),
+ ishi8:t=>t.b(-4,0,-4,8,8,8,(x,y,z)=>(x===-4||x===3)+(y===0||y===7)+(z===-4||z===3)>2?undefined:isi(x,y,z)),
+ /* 手紙と、石の郵便箱 */
+ tegami:t=>t.b(-5,0,0,11,7,1,'fbf5e6').f(0,3,2,2,'c4493a').o_(-5,6,0,'d9cdb2').o_(5,6,0,'d9cdb2').o_(-4,5,0,'d9cdb2').o_(4,5,0,'d9cdb2').o_(-3,4,0,'d9cdb2').o_(3,4,0,'d9cdb2').o_(-2,4,0,'d9cdb2').o_(2,4,0,'d9cdb2'),
+ hako:t=>t.b(-8,0,-5,17,15,10,(x,y,z)=>y>=9&&y<11&&Math.abs(x)<7&&z>-3?(z>3?undefined:'2a241c'):(Math.abs(x)===8)+(y===0)+(z===-5||z===4)>2?undefined:isi(x,y,z)),
+ hako_f:t=>t.b(-9,0,-6,19,2,12,(x,y,z)=>(Math.abs(x)===9)+(z===-6||z===5)>1?undefined:'b98e5c').b(-8,2,-5,17,1,10,'c99d69'),
  megane:t=>{for(const e of[1,-4])for(let x=0;x<4;x++)for(let y=0;y<4;y++)if(!(x%3)||!(y%3))t.o(e+x,14+y,6,KU);return t.b(0,16,6,1,1,1,KU).s(5,16,6,1,1,1,KU).s(6,16,0,1,1,7,KU)},
  lantern:t=>t.b(-1,-5,-1,3,1,3,KU).b(-1,-4,-1,3,2,3,'ffd98a').b(-1,-2,-1,3,1,3,KU).b(0,-1,0,1,1,1,KU),
  suso:t=>{const m=(y,w,z,d,c)=>t.b(-w,y,z,w*2+1,1,d,(a,_,e)=>Math.abs(a)===w&&(e===z||e===z+d-1)?undefined:c);m(4,4,-2,6,KN);m(3,4,-3,8,'a9cdb8');m(2,5,-3,8,'4f9a83');return t},

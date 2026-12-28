@@ -23,17 +23,20 @@ const kasanaru=(a,b)=>a.left<b.right+4&&a.right>b.left-4&&a.top<b.bottom+4&&a.bo
 const nazasu=(s,top)=>{if(!s){if(naQ){na.classList.remove('on');naQ=null}return}if(naQ!==s){na.textContent=HE.ima===s.i?'元の景色':s.k.na+'の世界';naQ=s;na.classList.add('on')}
  const w=na.offsetWidth,h=na.offsetHeight,X=clamp(s.x-w/2,10,innerWidth-w-10),ji=window.__ji?.()||[],hi=[...tb.querySelectorAll('.na>p,.kawari.on:not(.usui)>p,.kawari.on .moto')].filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>e.getBoundingClientRect());
  const ok=y=>y>70&&y+h<innerHeight-6&&![...ji.map(q=>({left:q.left,right:q.right,top:q.top+top,bottom:q.bottom+top})),...hi].some(q=>kasanaru({left:X,right:X+w,top:y,bottom:y+h},q));
- const u=s.y-s.r-h-3,d=s.y+s.r+3,y=ok(u)?u:ok(d)?d:null;na.style.visibility=y==null?'hidden':'visible';if(y!=null)na.style.transform=`translate(${X.toFixed(1)}px,${(y-top).toFixed(1)}px)`};
+ const u=s.y-s.h*.62-h-3,d=s.y+s.h*.62+3,tr=SP.matches&&X<innerWidth*.76&&X+w>innerWidth*.28&&u+h>innerHeight*.39&&u<innerHeight*.6,fk=tr?(tb.querySelector('.fuku')?.getBoundingClientRect().bottom||0)+12:0/* スマホは、鳥居に重なる時、説明の下の空へ */,y=tr&&ok(fk)?fk:ok(u)?u:ok(d)?d:null;na.style.visibility=y==null?'hidden':'visible';if(y!=null)na.style.transform=`translate(${X.toFixed(1)}px,${(y-top).toFixed(1)}px)`};
 const wa=n=>{requestAnimationFrame(wa);if(!mi||document.hidden||!window.__kora)return;const dt=Math.min(.05,(n-la)/1000);la=n;const L=window.__kora().filter(o=>K.some(k=>k.id===o.k)),top=tb.getBoundingClientRect().top,sp=SP.matches,now=performance.now(),ima=HE.ima;if(!L.length)return;
  if(ima!==mima){mima=ima;kt=now;tsugi=now+7000;for(const s of J.values()){s.saku=-1e9;if(!s.k.m)continue;/* 景色のない子は、押すと手をふって一言 */s.b.setAttribute('aria-pressed',String(s.i===ima));s.b.setAttribute('aria-label',s.i===ima?'元の景色に戻す':s.k.na+'の世界を見る')}naQ=null;na.classList.remove('on')}
- let chika=null,cd=1e9;for(const o of L){const s=J.get(o.q)||J.set(o.q,moyo(o.q)).get(o.q);s.o=o;s.x=o.x;s.y=o.y+top;s.h=o.h;const d=Math.hypot(s.x-mx,s.y-my);if(d<cd){cd=d;chika=s}}
+ if(J.size>L.length){const A=new Set(L.map(o=>o.q));for(const[q,v]of J)if(!A.has(q)){v.b?.remove();J.delete(q)}}let chika=null,cd=1e9;for(const o of L){const s=J.get(o.q)||J.set(o.q,moyo(o.q)).get(o.q);s.o=o;s.x=o.x;s.y=o.y+top;s.h=o.h;const d=Math.hypot(s.x-mx,s.y-my);if(d<cd){cd=d;chika=s}}
  if(now>tsugi&&now-kt>6000){const A=[...J.values()].sort((a,b)=>a.x-b.x);/* となりへ順に回らず、とびとびに */ban=(ban+Math.max(1,Math.round(A.length*.4)|1))%A.length;yobu(A[ban],A[ban].o.q);tsugi=now+(sp||yubi.matches?3600:4800)}
+ /* こびっとの一言が出ている間は、字にかかる窓を、かからない大きさまで小さくする */
+ const koe=tb.querySelector('.koe1.on'),kr=koe&&koe.textContent?koe.getBoundingClientRect():null,yokeru=(x,y,R)=>{if(!kr||!kr.width)return R;const d=Math.hypot(x-clamp(x,kr.left,kr.right),y-clamp(y,kr.top,kr.bottom))-10;return d<18?0:Math.min(R,d)};
  const M=[];let mei=null,mv=0;for(const s of J.values()){const h=s.h,ho=clamp(1-(Math.hypot(s.x-mx,s.y-my)-h*.6)/(h*1.5+40),0,1),near=Math.max(s===chika?ss(ho):0,s.fo,s.oshi),b=(now-s.saku)/1000,sa=still?0:b>0&&b<2.9?ss(b/.45)*ss((2.9-b)/.6):0;
   /* いま見せる世界：その子の世界にいる間は、元の景色。切りかえは、声の輪が通りすぎてから */
-  const hoshi=s.i===ima?0:s.k.m,kawaru=hoshi!==s.m,oso=now-kt;let R=kawaru?(oso<420?s.r:0):h*(.66+(still?0:.035*Math.sin(now/900+s.ph)))+h*(sp?.62:.42)*sa+h*(sp?.8:1.25)*near+(s.oshi?h*.12:0);R=R?clamp(R,24,sp?92:190):0;
+  const hoshi=s.i===ima?0:s.k.m,kawaru=hoshi!==s.m,oso=now-kt;let R=kawaru?(oso<420?s.r:0):h*(.66+(still?0:.035*Math.sin(now/900+s.ph)))+h*(sp?.62:.42)*sa+h*(sp?.8:1.25)*near+(s.oshi?h*.12:0);R=R?yokeru(s.x,s.y,clamp(R,24,sp?92:190)):0;
   if(!s.k.m||!kawaru&&oso<900&&s.i===ima)R=0;
   s.r+=(R-s.r)*(still?1:1-Math.exp(-dt*(kawaru?16:near>.02?13:6)));if(kawaru&&s.r<3){s.m=hoshi;s.r=0}
   M.push({k:s.i+s.o.k,x:s.x,y:s.y,r:s.r,m:s.m});const v=near>.55?2+near:sa>.5&&ima<0?sa:0;if(v>mv&&!kawaru&&s.r>h*.62){mv=v;mei=s}
+  const yo=s===chika&&ho>.55;if(yo&&!s.yo&&!still)s.o.q.yobu=now;s.yo=yo;
   const w=Math.max(48,Math.round(h*1.02));if(w!==s.w){s.w=w;s.b.style.width=s.b.style.height=w+'px'}s.b.style.transform=`translate(${(s.x-w/2).toFixed(1)}px,${(s.y-top-w/2).toFixed(1)}px)`}
- SA.mado=top<-innerHeight?[]:M.filter(q=>q.r>2&&q.y>-q.r&&q.y<innerHeight+q.r);nazasu(mei,top)};
+ /*maru_nashi*/nazasu(mei,top)};
 requestAnimationFrame(wa)})();

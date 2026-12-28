@@ -221,3 +221,23 @@ a.fuda .ga img,a.fuda .ga video{transition:filter .25s,opacity .5s}a.fuda:hover 
 .fk-fuda{position:relative;margin-block:8px 64px}.fukami .fk-fuda .fudas{padding-top:24px}.fukami .fk-fuda .fudas a,.fukami .fk-fuda .fudas a:hover{text-decoration:none}
 @media(min-width:761px){.fukami .fk .fk-fuda .fudas{margin:0 0 0 50%!important;translate:-50% 0;padding-inline:0}}
 .fukami .fk .fk-fuda :is(.fudas,li){list-style:none!important}
+/* V34：章ごとの場面の置き場。中身が入った時だけ出る */.ba:empty{display:none}
+@media(max-width:760px){.hondana li a>b{font-size:clamp(20px,5.9vw,23px)!important;letter-spacing:.02em}}
+/* 代表の写真は小さく（本人）。石組みの幅より先に効かせる */
+#profile .hito{width:auto;margin-left:0;translate:none;grid-template-columns:200px minmax(0,748px);justify-content:center;gap:clamp(28px,4vw,60px)}#profile .hito figure{width:200px;max-width:200px;margin:0}
+/* 表の罫線は、字より前に出さない */
+#member .s8-tb tr{background:none}#member .s8-tb :is(th,td){border-bottom:1px solid #efe2c43d}
+@media(max-width:760px){#profile .hito{grid-template-columns:1fr}#profile .hito figure{width:132px;max-width:132px;margin:0 auto}}
+/* 年表の見出しは、文の列にそろえる（石の列の上は、積む子の場所） */#profile h3:has(+.nen){padding-left:84px}@media(max-width:760px){#profile h3:has(+.nen){padding-left:58px}}
+@media(max-width:760px){#kenkyu>header{padding-bottom:22px}}
+/* 字を一段小さく（2026-12-28 22時 本人「文字がすこし大きすぎ」）。見出し −15%、本文 −1px。札の説明は変えない */
+body.iri .sho h2,body.iri #hajime>header h2,body.shita_ .fk h2{font-size:clamp(29px,3.15vw,48px)}body.iri #hajime>header h2{font-size:clamp(27px,3.15vw,48px)}body.shita_ .fk h2{font-size:clamp(24px,2.2vw,36px)}body.shita_ .fk-atama h1{font-size:clamp(33px,3.9vw,62px)}
+body.iri .towa h2{font-size:clamp(34px,3.55vw,58px)}body.iri .towa p{font-size:clamp(15.5px,min(1.15vw,2svh),18px)}
+body.iri #sengen h3{font-size:clamp(24px,2.25vw,33px)}body.iri .pro .bun h3{font-size:clamp(20px,1.6vw,24px)}
+body.iri .sho>header p,body.iri .bun p,body.iri #member p,body.iri .nen :is(dt,dd),body.iri .tsugi a:not(.osu){font-size:16px;line-height:1.95}body.iri .hoka{font-size:15px}
+body.iri #hajime .bun p{font-size:clamp(16.5px,1.25vw,19px);line-height:2}body.iri #hajime .bun{max-width:34em}
+body.iri .s8-tb td{font-size:16px}body.iri .fuda b,body.iri .hondana b{font-size:clamp(22px,1.7vw,25px)}body.iri .osu{font-size:16px}
+body.iri #tobira .fuku{font-size:clamp(20px,1.5vw,24px)}body.iri .ko h3{font-size:clamp(24px,2.1vw,34px)}
+body.iri #hajime{padding-top:clamp(72px,10svh,110px)}body.iri #hajime>header{margin-bottom:clamp(14px,1.8vw,24px)}
+@media(max-width:760px){body.iri .sho h2,body.iri .towa h2{font-size:29px}body.iri #hajime>header h2{font-size:26px}body.iri .towa p,body.iri .sho>header p,body.iri .bun p,body.iri #hajime .bun p,body.iri #member p,body.iri .nen :is(dt,dd),body.iri .tsugi a:not(.osu){font-size:15.5px;line-height:1.9}
+ body.iri #tobira .fuku{font-size:17px}body.iri #sengen h3{font-size:26px}body.iri .fuda b,body.iri .hondana b{font-size:22px!important}body.iri .s8-tb td{font-size:14px}body.iri .hoka{font-size:14.5px}}
