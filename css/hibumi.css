@@ -1,0 +1,10 @@
+/* 環世界宣言の碑（js/hibumi.js）。文は本物の文字のまま、石の上に */
+.hi{position:relative;isolation:isolate;max-width:772px;margin:150px auto 230px;color:#2b2118;text-shadow:0 1px 0 #fff6de8c}
+.hi_c{position:absolute;z-index:-1;max-width:none;display:block;pointer-events:none}.hi_k{position:absolute;z-index:1;pointer-events:none}
+.hi header{padding:44px 50px 40px;text-align:left}.hi header h3{font:600 clamp(30px,2.7vw,42px)/1.4 var(--min);letter-spacing:.1em;white-space:nowrap}.hi header .ei{font:italic 500 23px/1.3 "Cormorant Garamond",serif;margin:2px 0 0;text-align:left}
+.sengen .hi .bun{max-width:none;margin:0 50px;font-weight:600}.sengen .hi .bun p,.sengen .hi .bun p+p{margin:0;padding:34px 0 34px}.sengen .hi .bun p.m-mf-q{padding:40px 0}
+.hi ::selection{background:#c98a2e66}
+.hi:not(.dekita_){background:#d9c7a2}
+@media(max-width:760px){.hi{margin:104px -14px 180px}.hi header{padding:26px 24px 22px}.hi header h3{font-size:29px}.hi header .ei{font-size:20px}.sengen .hi .bun{margin:0 24px 0 22px;font-size:min(18px,calc((88vw - 18.5px)/19));line-height:2;letter-spacing:0}.sengen .hi .bun p,.sengen .hi .bun p+p{padding:20px 0;text-align:justify}.sengen .hi .bun p.m-mf-s{text-align:right}.sengen .hi .bun p.m-mf-q{text-align:center}.sengen .hi .bun p.m-mf-q{font-size:27px;padding:24px 0}}
+.hi .gyo{display:block;text-align:left;text-wrap:balance;word-break:auto-phrase}
+@media(max-width:350px){.sengen .hi .bun{font-size:calc((88vw - 18.5px)/17)}}

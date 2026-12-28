@@ -18,3 +18,5 @@ body.mori{background:#f4f6f6;color:#12181b}
 .tana :is(.mk-subhero,.mo-heya,.kabe-tana){--kabe:#e9edee!important}.mk-edition .yomu{background:#f4f6f6!important}
 /* 組み上がった姿を、はじめから見せる */
 .hp-atama .hp-e video{display:none}
+
+@media(max-width:700px){.hon .mo-fuki{max-width:calc(34vw - 12px)!important;font-size:15px!important;padding-left:10px!important}}
