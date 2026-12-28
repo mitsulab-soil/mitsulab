@@ -90,7 +90,7 @@ let ut='';addEventListener('keydown',e=>{if(e.key==='Escape'){if(asobi)owaru();e
 
 /* ── 宣言の「合言葉は、Hello world!」：字はそのまま。ここまで読むと、くぼみだけの台がそっと出る。受けとった石の字には、灯りがともる */
 const SEN=[];const sengen=()=>{const m=$('#sengen');if(!m)return;const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const j=n.data.indexOf('Hello world!');if(j<0||n.parentElement.closest('h1,h2,h3,[aria-hidden=true]'))continue;const t=n.splitText(j);t.splitText(12);const b=document.createElement('span');b.className='ak_koto';b.innerHTML='<span class="ak_yomi">Hello world!</span><span aria-hidden="true">'+[...'Hello world!'].map(c=>c===' '?' ':`<b>${c}</b>`).join('')+'</span>';t.replaceWith(b);SEN.push(...$$('b',b));
-  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();tomosu();if(!ATA.size){setTimeout(dasu,still?0:900);setTimeout(()=>{if(!ATA.size&&dai&&!dai.classList.contains('hiraku')){dai.hidden=true;document.documentElement.classList.remove('ak_aru')}},4400)}}},{rootMargin:'-25% 0px -30% 0px'});io.observe(b);return}};
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();tomosu();/*deru*/if(!ATA.size){let a=setTimeout(dasu,still?0:700),z;const kie=d=>{if(!d&&dai?.classList.contains('hiraku'))return;clearTimeout(a);clearTimeout(z);so.disconnect();if(!ATA.size&&dai){dai.classList.remove('hiraku');dai.hidden=true;document.documentElement.classList.remove('ak_aru')}},so=new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)kie(1)},{rootMargin:'-30% 0px -30% 0px'});so.observe(m);z=setTimeout(kie,4200)}}},{rootMargin:'-25% 0px -30% 0px'});io.observe(b);return}};
 const tomosu=()=>SEN.forEach((b,i)=>b.classList.toggle('aru',ATA.has(i)));
 
 /* ── はじめる：こびっとが出そろってから */
