@@ -5,6 +5,7 @@ const at=()=>yo?Math.round(yo.scrollLeft/Math.max(1,yo.clientWidth)):0,naka=()=>
 const moto=()=>{ima=-1;SANDO.modoru();kw.classList.remove('on');st?.classList.remove('koe');kb?.setAttribute('aria-pressed',false);$$('.hw span').forEach(e=>e.textContent='Hello world!')};
 const hello=(i,x,y)=>{const k=K[i];if(!k)return;if(ima===i)return moto();ima=i;tsugi=(i+1)%K.length;SANDO.hello(k.m,x,y);$('.kn',kw).textContent=k.na+'の世界';$('.ka',kw).textContent=k.a;$('.kb_',kw).innerHTML=k.b+'<small>受けとり方を、絵にした模式図</small>';kw.classList.remove('on');void kw.offsetWidth;kw.classList.add('on');kb?.setAttribute('aria-pressed',true)};
 /* 冒頭：みんなが応えて、ひとりの世界がひらく */
+addEventListener('scroll',()=>{if(ima>=0&&scrollY>innerHeight*.45&&!naka())moto()},{passive:true});
 const h0=$('#hw0');if(h0)h0.onclick=()=>{const A=window.__minna?.()||{},p=window.__koe||[innerWidth/2,innerHeight*.7];hello(tsugi,p[0],p[1]+innerHeight*.12);hanasu('Hello world!')};
 /* ひとりずつ */
 const h1=$('#hw1'),ko=st&&$('.koe1',st);const iu=(t,ms=3200)=>{if(!ko)return;ko.textContent=t;ko.classList.add('on');clearTimeout(iu.t);iu.t=setTimeout(()=>ko.classList.remove('on'),ms)};

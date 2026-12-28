@@ -106,3 +106,11 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.7em;
 .ko .mi{font:500 17px/1.6 var(--min);letter-spacing:.06em;margin:-8px 0 14px}
 @media(max-width:760px){.sunpo{grid-template-columns:1fr}#tobira .shita p{padding:0 60px}}
 h2,h3,.sunpo dd,#hajime em,#hajime span,.ka,.kb_,.kan,.nara b,.tana b{word-break:auto-phrase}#hajime .itsutsu em,#hajime .itsutsu span,.ka,.kb_,h2,.sho>header p,.kan{text-wrap:balance}
+
+/* v20 応急：言葉とこびっとを、自分の章の中だけに */
+.koe1{display:none!important}
+#tobira,#kobitachi{position:relative;overflow:hidden;overflow:clip}
+#tobira .kawari{position:absolute}
+#tobira .e .kb,#kobitachi>.kb{transform:none!important}
+.sho:not(#contact):not(#hajime):not(#kobitachi) .kb{display:none!important}
+#hw1{display:none!important}
