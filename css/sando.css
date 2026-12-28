@@ -148,40 +148,33 @@ main>.sho,#towa>.sho{position:relative;z-index:2}#sue{z-index:0}
 #kobitto{isolation:isolate}#kobitto::before{content:"";position:absolute;z-index:-1;inset:-12svh 0;background:url(../img/kage_pc.webp) center/cover;-webkit-mask:linear-gradient(#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(#0000,#000 16%,#000 84%,#0000)}
 @media(max-width:760px){#kobitto::before{background-image:url(../img/kage_sp.webp)}}
 
-/* 札：全部の章で一つの部品。大きさ・比・間は同じ。画か動画が主で、字は画の下の自然な暗がりに入る */
-.fudas{--g:clamp(24px,2.5vw,36px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(88px,6.4vw,100px) var(--g);padding-top:58px}.fudas>li{position:relative;flex:none;width:calc((100% - 2*var(--g))/3);aspect-ratio:3/4}
-.fuda{position:absolute;inset:0;display:block;overflow:hidden;border-radius:4px;text-decoration:none;background-size:100% 50%;background-position:0 100%;background-repeat:no-repeat;box-shadow:0 18px 40px #0b0c0a80}
-/* 画は上の六割。題の始まりは、どの札も同じ高さ（札の幅の 83%） */
-.fuda .ga{position:absolute;inset:0 0 auto;height:61.5%;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}.fuda .ga img,.fuda .ga video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fuda .ga video{opacity:0;transition:opacity .5s}.fuda .ga video.on{opacity:1}
-.zen .ga{height:100%;-webkit-mask:none;mask:none}.zen .fuda::before{content:"";position:absolute;z-index:1;inset:34% 0 0;background:linear-gradient(#12110d00,#12110dc7 42%,#12110df0)}
-.fuda .ji{position:absolute;z-index:2;inset:0;margin:0;padding:83% 7% 0;display:block}.fuda b{display:block;font:500 clamp(20px,1.65vw,24px)/1.45 var(--min);letter-spacing:.04em;word-break:auto-phrase}.fuda em{display:block;font:500 16px/1.5 var(--min);color:#f3dcae}.fuda em small{font-size:.82em;margin-left:.1em}.fuda .ji>span{display:block;margin-top:6px;font-size:15px;line-height:1.68;text-wrap:pretty}
-/* 執筆：札そのものが一冊の表紙。説明は、表紙の続きに刷る。背の溝・紙のふちは、ごく控えめに */
-.hon .fuda{border-radius:2px 4px 4px 2px;color:var(--ji);text-shadow:none;box-shadow:1.5px 1px 0 #d8d0bd,2.5px 2px 0 #8f8878,0 18px 40px #0b0c0a99}.hon .fuda::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000002e,#ffffff1f 1.1%,#ffffff08 2.6%,#0000002b 3.5%,#0000 5.2%,#0000 98.6%,#0000001a)}
-.hon .fuda .ga{height:100%;-webkit-mask:none;mask:none}.hon .fuda .ga img{object-position:50% 0}.hon .fuda .ji{padding:103% 6.5% 0 8%;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:.8em}.hon .fuda b{font-size:17px;line-height:1.4;letter-spacing:.05em}.hon .fuda em{font-size:13px;line-height:1.4;color:var(--em)}.hon .fuda .ji>span{flex:0 0 100%;margin-top:4px;font-size:14px;line-height:1.56}
-/* ふちのこびっと：札の外に腰かけ、ぶら下がる */
+/* 札：全部の章で、この一つだけ。札いっぱいに一つの画か動画、字はその上に直接（mitsulab.jp の札とおなじ置き方・大きさ） */
+.fudas{--g:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);padding-top:44px;width:min(1240px,100vw - 2*var(--yo));margin-left:50%;translate:-50% 0}.fudas>li{position:relative;flex:none;width:calc((100% - 2*var(--g))/3);aspect-ratio:3/4}
+.fuda{position:absolute;inset:0;display:block;overflow:hidden;border-radius:3px;text-decoration:none;text-shadow:0 1px 3px #000000f2,0 0 14px #000000e6}
+.fuda .ga,.fuda .ga img,.fuda .ga video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fuda .ga video{opacity:0;transition:opacity .5s}.fuda .ga video.on{opacity:1}
+/* 字の後ろは、画がそのまま、下へゆくほど静かに暮れていく（境目を作らない） */
+.fuda::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(to top,#0a0d0ce0,#0a0d0cc4 22%,#0a0d0c80 40%,#0a0d0c30 54%,#0a0d0c00 66%)}
+.fuda .ji{position:absolute;z-index:2;left:6%;right:5%;bottom:22px;margin:0;display:block}.fuda small.en{display:block;font:500 13px/1.9 var(--min);letter-spacing:.16em}.fuda b{display:block;font:500 clamp(24px,1.95vw,28px)/1.4 var(--min);letter-spacing:.06em;word-break:auto-phrase}a.fuda b::after{content:"→";font-size:.62em;margin-left:.7em;letter-spacing:0}.fuda em{display:block;font:500 16px/1.6 var(--min)}.fuda em small{font-size:.82em;margin-left:.1em}.fuda .ji>span{display:block;margin-top:5px;font:500 15.5px/1.75 var(--min);letter-spacing:.03em;text-wrap:pretty}
+/* 執筆：札そのものが一冊の表紙。題字は切らず、くわしい説明は表紙の続きに刷る。この章の札だけ、縦に長い */
+#shippitsu .fudas>li{aspect-ratio:76/121}.hon .fuda{border-radius:2px 4px 4px 2px;color:var(--ji);text-shadow:none;box-shadow:1.5px 1px 0 #d8d0bd,2.5px 2px 0 #8f8878}.hon .fuda::before{content:none}.hon .fuda::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000002e,#ffffff1f 1.1%,#ffffff08 2.6%,#0000002b 3.5%,#0000 5.2%,#0000 98.6%,#0000001a)}
+.hon .fuda .ga img,.hon .fuda .ga video{object-position:50% 0}.hon .fuda .ji{inset:0;padding:104% 6.5% 0 8%;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:.8em}.hon .fuda b{font-size:19px;line-height:1.4;letter-spacing:.04em}.hon .fuda b::after{content:none}.hon .fuda em{font-size:14px;line-height:1.5;color:var(--em)}.hon .fuda .ji>span{flex:0 0 100%;margin-top:4px;font:500 14.5px/1.68 var(--kaku);letter-spacing:0}
+/* 札のふちのこびっと：すわる・のぞくだけ。章に一人か二人まで */
 .ko_{--t:calc(var(--pc)*1px);position:absolute;z-index:3;pointer-events:none;width:calc(var(--w)*var(--t));height:calc(var(--h)*var(--t));left:calc(var(--p) - var(--x)*var(--w)*var(--t));top:calc(-1*var(--y)*var(--h)*var(--t));background-size:calc(var(--n)*100%) 100%}.shita_.ko_{top:calc(100% - var(--y)*var(--h)*var(--t))}.migi_{left:calc(100% - var(--x)*var(--w)*var(--t));top:var(--p)}.hidari_{left:calc(-1*var(--x)*var(--w)*var(--t));top:var(--p)}.ko_.iru{animation:ko_ 3.2s steps(12) infinite}@keyframes ko_{to{background-position-x:109.0909%}}
 @media(max-width:1180px){.migi_,.hidari_{display:none}}@media(max-width:760px){.ko_{--t:calc(var(--sp)*1px)}.ko_.pc_{display:none}}@media(prefers-reduced-motion:reduce){.ko_.iru{animation:none}}
 a.fuda .ga img,a.fuda .ga video{transition:filter .25s,opacity .5s}a.fuda:hover .ga{filter:brightness(1.12)}a.fuda:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}a.fuda:focus-visible{outline-offset:5px}
 .sho>header:has(+.fudas) p,.sho>header p{text-wrap:pretty}#michi{margin-top:30px;text-align:center}
 @media(max-width:1180px) and (min-width:761px){.fudas>li{width:calc((100% - var(--g))/2)}}
-@media(max-width:760px){.fudas{--w:min(80vw,330px);flex-wrap:nowrap;justify-content:flex-start;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(-1*var(--yo));padding:64px calc((100vw - var(--w))/2) 58px}.fudas::-webkit-scrollbar{display:none}.fudas>li{width:var(--w);aspect-ratio:2/3;scroll-snap-align:center}.fuda .ji{padding:92% 6.5% 0}.fuda .ji>span{font-size:14.5px;line-height:1.62;margin-top:4px}.fuda b{font-size:20px}.hon .fuda .ji{padding:105% 6% 0 8%}.hon .fuda b{font-size:16px}.hon .fuda em{font-size:12.5px}.hon .fuda .ji>span{line-height:1.62}.sho>header:has(+.fudas){margin-bottom:0}}
+@media(max-width:760px){.fudas{--w:min(82vw,330px);width:auto;translate:none;flex-wrap:nowrap;justify-content:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(-1*var(--yo));padding:56px calc((100vw - var(--w))/2) 24px}.fudas::-webkit-scrollbar{display:none}.fudas>li{width:var(--w);aspect-ratio:2/3;scroll-snap-align:center}#shippitsu .fudas>li{aspect-ratio:76/137}.fuda .ji{bottom:18px}.fuda b{font-size:25px}.fuda .ji>span{font-size:15px;line-height:1.7;letter-spacing:.02em;margin-top:2px}.hon .fuda .ji{padding:104% 5.5% 0 7.5%;bottom:0}.hon .fuda b{font-size:17px}.hon .fuda em{font-size:13px}.hon .fuda .ji>span{font-size:14px;line-height:1.62}.sho>header:has(+.fudas){margin-bottom:0}}
 
-/* Hello world! のボタン：字そのもの。線の端の粒は 1 bit */
-.hwb{position:relative;z-index:4;border:0;background:none;padding:6px 34px 26px;min-height:64px;font:italic 500 clamp(44px,4.3vw,66px)/1.1 "Cormorant Garamond",serif;letter-spacing:.02em;white-space:nowrap;text-shadow:none;filter:drop-shadow(0 0 2px #0e0f0ce0) drop-shadow(0 2px 9px #0e0f0ccc);pointer-events:auto}
-.hwb svg{position:absolute;left:22%;bottom:10px;width:70%;height:14px;overflow:visible}.hwb path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}.hwb i{position:absolute;left:91.4%;bottom:15px;width:7px;height:7px;background:#ffdf9a;box-shadow:0 0 10px 3px #ffc96a99;animation:tsubu 3.2s ease-in-out infinite}@keyframes tsubu{50%{opacity:.28}}
-.hwb .t1 span{display:inline-block;color:#f3ecd9;transition:color .25s}.hwb .t2{position:absolute;left:0;right:0;top:0;bottom:22px;display:grid;place-items:center;font:500 clamp(24px,2vw,31px)/1 var(--min);letter-spacing:.1em;opacity:0}.hwb .t1,.hwb .t2{transition:opacity .3s}
-.kawatta #tobira .hwb .t1{opacity:0}.kawatta #tobira .hwb .t2{opacity:1}.hwb:focus-visible{outline:2px solid #ffdf9a;outline-offset:2px;border-radius:4px}.hwb:active{translate:0 2px}
-@media(hover:hover){.hwb:hover i{animation:hashiru .75s cubic-bezier(.4,0,.3,1)}.hwb:hover .t1 span{color:#ffe7b0;transition-delay:calc(var(--i)*.055s)}}@keyframes hashiru{from{left:22%}to{left:91.4%}}
-@media(prefers-reduced-motion:reduce){.hwb i,.hwb:hover i{animation:none}.hwb .t1 span{transition:none}}
-.tobu1{position:fixed;z-index:40;width:8px;height:8px;margin:-4px;background:#ffe7b0;box-shadow:0 0 14px 5px #ffc96a99;pointer-events:none}
+/* 話しかける：頭の上の小さな字と、本人へつながる細い線 */
+.hana{border:0;background:none;padding:0 14px;min-height:44px;min-width:44px;white-space:nowrap;pointer-events:auto;font:500 17px/1 var(--min);letter-spacing:.08em;text-shadow:0 0 3px #0a0b09,0 1px 8px #0a0b09e6,0 0 22px #0a0b09b3}.hana b{font-weight:500;padding-bottom:3px;border-bottom:1px solid #fbf7ec99;transition:border-color .2s}.hana:hover b{border-color:#fbf7ec}
+#aoi{position:absolute;left:0;top:0;z-index:5;margin-top:-44px;padding:0 14px 7px;height:44px;display:flex;align-items:flex-end;opacity:0;transition:opacity .5s}#aoi.iru{opacity:1}#aoi::after{content:"";position:absolute;left:50%;top:100%;height:var(--h,14px);border-left:1px solid #fbf7ecd9}
 #tobira .shita p{font-size:clamp(15px,1.1vw,18px)}.kawatta #tobira .shita{opacity:1;visibility:visible}.kawatta #tobira .shita p{opacity:0}#tobira .kawari>div{display:none}#tobira .shita{pointer-events:none;gap:4px}
-.sousa .hwb{position:absolute;left:50%;top:calc(50% + 58px);translate:-50% 0;font-size:clamp(36px,3vw,46px)}.sousa .hwb:active{translate:-50% 2px}@media(max-width:760px){.sousa .hwb{top:calc(50% + 66px);font-size:36px}}
+.sousa .hana{position:absolute;left:50%;top:calc(50% + 64px);translate:-50% 0;font-size:18px}@media(max-width:760px){.sousa .hana{top:calc(50% + 60px)}}
 #tobira .kawari .ka{font-size:clamp(21px,2vw,31px);line-height:1.4}#tobira .kawari .kn{font-size:15px;line-height:1.4}#tobira .kawari .kb_{font-size:15px;line-height:1.55}#tobira .kawari .kb_ small{font-size:12.5px}
 
 /* V27：頁の全部を、同じ一本の参道に */
-:root{--ten:#4d5046}
-.ten .ushiro{opacity:0}.ten{background:var(--ten)}.ten body{background:none}
-#sando{transition:none}
+#sando{transition:opacity .7s}
 #kobitto::before{content:none}
 /* 章の間：広すぎた所を詰める */
 #kansekai{padding-top:clamp(84px,13svh,130px)}#sengen{padding-top:clamp(56px,8svh,84px);max-width:calc(900px + 2*var(--yo))}.musubi{margin-top:clamp(48px,7svh,76px)}#kobitto{margin-top:clamp(56px,9svh,96px)}.towa p:first-of-type{line-height:1.7}
@@ -190,3 +183,8 @@ a.fuda .ga img,a.fuda .ga video{transition:filter .25s,opacity .5s}a.fuda:hover 
 @media(max-width:760px){.ishi{background-image:url(../img/ishi_sp.webp);margin:0 -12px;padding:62px 30px 74px 28px}.ishi header{margin-bottom:24px}}
 .hon .fuda b.mie{position:absolute;width:1px;height:1px}.hon .fuda b.mie+em{font-size:16px;letter-spacing:.06em}
 .fk-atama.ari h1{font-size:clamp(33px,3.5vw,58px);white-space:nowrap}
+
+/* V28：冒頭は、題と説明の二つだけ */
+#tobira .na{top:clamp(88px,12.5svh,132px)}#tobira .fuku{margin-top:10px;text-shadow:0 0 3px #0a0b09cc,0 1px 10px #0a0b09cc,0 0 26px #0a0b0999}#tobira .cat{text-shadow:0 0 4px #0a0b0999,0 2px 16px #0a0b09b3,0 0 40px #0a0b0980}
+@media(max-width:760px){#tobira .fuku{font-size:17.5px;line-height:1.75;letter-spacing:.04em}}
+.kiru .ga{height:126%}.koi .fuda::before{background:linear-gradient(to top,#0a0d0cf2,#0a0d0cf0 34%,#0a0d0cb0 46%,#0a0d0c00 62%)}

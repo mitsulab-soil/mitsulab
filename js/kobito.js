@@ -107,12 +107,10 @@ hako('kanban',[[-.5,-.02,-.035,1,.2,.07,'b98550'],[-.46,.02,.035,.92,.12,.006,'f
 /* 題字のブロック：面を一段もりあげて、縁に光が当たる */
 const JI={H:['10001','10001','10001','11111','10001','10001','10001'],e:['01110','10001','11111','10000','01110'],l:['10','10','10','10','10','10','01'],o:['01110','10001','10001','10001','01110'],w:['10001','10001','10101','10101','01010'],r:['10110','11001','10000','10000','10000'],d:['00001','00001','01101','10011','10001','10001','01111'],'!':['1','1','1','1','1','','1']},JW={},JB={};
 for(const ch in JI){const g=JI[ch],H=g.length;JB[ch]=[];JW[ch]=Math.max(...g.map(a=>a.length));g.forEach((a,r)=>[...a].forEach((v,i)=>{if(v==='1')JB[ch].push([i,H-1-r,(i*7+r*13+ch.charCodeAt(0)*3+i*r)%11%4])}))}
-/* 題字は木：朝の光を受けた、桂の積み木の色。段ごとに木目のむら */
-const KI=(c,p)=>{const l=(c[0]+c[1]+c[2])/3,m=.93+.09*Math.sin(p[1]*1.7+p[0]*.22+p[2]*.6);return[.80*l*m,.50*l*m,.245*l*m]};
 /* 共通部品の束（buhin.bin）：題字の積み木・きのこ・草・落ち葉。1 粒＝1 bit の物差しは、こびっとと同じ */
 if(buhinP){let b=await(await buhinP).arrayBuffer();{const h=new Uint8Array(b,0,2);if(h[0]===31&&h[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
  const hn=new DataView(b).getUint32(0,true),J2=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,hn))),A=new Uint8Array(b,4+hn),n=J2.n,C2=J2.pal.map(hex);
- for(const m in J2.idx)kata(m,()=>{const[s,c,ox,oy,oz,g]=J2.idx[m],ji=m[0]!=='k'?1.30:1;for(let j=s;j<s+c;j++){const D=A[j],hk=D&8,ax=(D&7)>>1,sg=D&1?-1:1,p=[A[3*n+j]+ox,A[n+j]+oy,A[2*n+j]+oz],ao=A[4*n+j],co=ji>1?KI(C2[A[5*n+j]],p):C2[A[5*n+j]],u=(ax+1)%3,v=(ax+2)%3,q=V.length/9,nx=ax===0?sg:0,ny=ax===1?sg:0,nz=ax===2?sg:0,f=hk?2.6:ji*(.965+((p[0]*7+p[1]*13+p[2]*5)%7+7)%7*.01),a4=[];
+ for(const m in J2.idx)kata(m,()=>{const[s,c,ox,oy,oz,g]=J2.idx[m],ji=m[0]!=='k'?1.30:1;for(let j=s;j<s+c;j++){const D=A[j],hk=D&8,ax=(D&7)>>1,sg=D&1?-1:1,p=[A[3*n+j]+ox,A[n+j]+oy,A[2*n+j]+oz],ao=A[4*n+j],co=C2[A[5*n+j]],u=(ax+1)%3,v=(ax+2)%3,q=V.length/9,nx=ax===0?sg:0,ny=ax===1?sg:0,nz=ax===2?sg:0,f=hk?2.6:ji*(.965+((p[0]*7+p[1]*13+p[2]*5)%7+7)%7*.01),a4=[];
   for(let e=0;e<4;e++){const r=[p[0],p[1],p[2]],a=ao>>(e*2)&3,k=AO[a]*f;a4.push(a);if(sg>0)r[ax]++;if(e===1||e===2)r[u]++;if(e>1)r[v]++;V.push(r[0]*g,r[1]*g,r[2]*g,nx,ny,nz,co[0]*k,co[1]*k,co[2]*k)}
   I.push(...(a4[0]+a4[2]<a4[1]+a4[3]?[1,2,3,1,3,0]:[0,1,2,0,2,3]).map(e=>q+e))}})}
 /* 字は明るく。足もとの灯りは、その文字を八つの 0 と 1 で表す（ASCII） */
@@ -223,18 +221,19 @@ const d0=yo&&dai(yo,'left:0;top:0;width:100%;height:100%;z-index:1',(w,h)=>{cons
  suwa=(yaw,d=0)=>[{t:0,a:'suwaru',yaw},{t:4+d,a:'tobu',yaw:yaw*.5},{t:5.1+d,a:'suwaru',yaw,ma:5-d}];
  let K;A.tsukau=N('konomi',0,2.5,4,[{t:0,a:'ashibura',yaw:.15},{t:6,a:'suwaru',yaw:.1,ma:5}]);A.kiku=N('mimi',4,2.5,5,[{t:0,a:'tefuri',yaw:.1},{t:3,a:'bonyari',yaw:.2,ma:8}]);A.yomu=N('nae',2,.7,7,[{t:0,a:'yomu',yaw:.2,ma:9}],{hon:1});
  const neko=N('yuzu',1,2.5,5,[{t:0,a:'neru',yaw:.6,ma:12}]),kero=N('kaeru',5,.6,5,suwa(.3,1));
- if(sp){A.aruku=N('toki',6,2.5,5,[{t:0,a:'tefuri',yaw:.1},{t:4,a:'aizu',yaw:.25},{t:7,a:'tatsu',yaw:0,ma:4}]);A.shiraberu=S('megane',w*.90,h*.925,[{t:0,a:'nozoku',yaw:-.5},{t:5,a:'aizu',yaw:-.3},{t:8,a:'nozoku',yaw:-.6,ma:3}]);
+ if(sp){A.aruku=S('aoi',w*.5,h*.93,[{t:0,a:'tefuri',yaw:.05},{t:3.4,a:'tatsu',yaw:.12},{t:7,a:'aizu',yaw:.1},{t:10,a:'tatsu',yaw:0,ma:4}]);A.shiraberu=S('megane',w*.90,h*.925,[{t:0,a:'nozoku',yaw:-.5},{t:5,a:'aizu',yaw:-.3},{t:8,a:'nozoku',yaw:-.6,ma:3}]);
   K=[A.aruku,A.kiku,A.tsukau,A.yomu,A.shiraberu,neko,kero,S('inu',w*.10,h*.93,suwa(.3)),N('tane',7,2.5,5,wai(-.3,.5))]}
- else{A.aruku=M('toki',-4.3,.4,[{t:0,a:'tefuri',yaw:.1},{t:3.4,a:'aizu',yaw:.35},{t:6,a:'aizu',yaw:-.35},{t:8.6,a:'tatsu',yaw:0,ma:3}],{hata:1});A.shiraberu=N('megane',7,3,5,[{t:0,a:'nozoku',yaw:-.5},{t:5,a:'aizu',yaw:-.3},{t:8,a:'nozoku',yaw:-.7,ma:3}]);
-  K=[A.aruku,A.kiku,A.tsukau,A.shiraberu,A.yomu,neko,kero,M('inu',-1.7,1.6,suwa(-.2,.7)),N('mayu',6,2.5,5,suwa(-.3,2)),N('fukurou'in RT.nk?'fukurou':'zakuro',8,.6,7,[{t:0,a:'tatsu',yaw:-.2},{t:4,a:'tefuri',yaw:0},{t:6,a:'tatsu',yaw:.3,ma:4}]),N('tane',9,2,5,wai(-.3,.4,'banzai')),N('akari',9,4.5,7,[{t:0,a:'tatsu',yaw:-.4},{t:6,a:'banzai',yaw:0},{t:8,a:'tatsu',yaw:-.3,ma:4}]),N('gen',10,.5,7,[{t:0,a:'tenohira',yaw:-.3},{t:5,a:'aizu',yaw:-.2,ma:5}])]}
+ else{A.aruku=M('aoi',-2.9,2.2,[{t:0,a:'tefuri',yaw:.05},{t:3.4,a:'tatsu',yaw:.12},{t:7,a:'aizu',yaw:.1},{t:10,a:'tatsu',yaw:0,ma:4}]);A.shiraberu=N('megane',7,3,5,[{t:0,a:'nozoku',yaw:-.5},{t:5,a:'aizu',yaw:-.3},{t:8,a:'nozoku',yaw:-.7,ma:3}]);
+  K=[A.aruku,A.kiku,A.tsukau,A.shiraberu,A.yomu,neko,kero,M('inu',1.2,2.6,suwa(-.3,.7)),N('mayu',6,2.5,5,suwa(-.3,2)),N('fukurou'in RT.nk?'fukurou':'zakuro',8,.6,7,[{t:0,a:'tatsu',yaw:-.2},{t:4,a:'tefuri',yaw:0},{t:6,a:'tatsu',yaw:.3,ma:4}]),N('tane',9,2,5,wai(-.3,.4,'banzai')),N('akari',9,4.5,7,[{t:0,a:'tatsu',yaw:-.4},{t:6,a:'banzai',yaw:0},{t:8,a:'tatsu',yaw:-.3,ma:4}]),N('gen',10,.5,7,[{t:0,a:'tenohira',yaw:-.3},{t:5,a:'aizu',yaw:-.2,ma:5}])]}
  K.push(new Tobu('hachi',u,(sp?[[-7,19,1],[2,21,-1],[9,19.5,1],[1,18,2]]:[[-3,10,1],[7,12.5,-1],[17,10.5,0],[10,8.6,2.4],[2,9,2]]).map(([x,y,z])=>[x*b,y*b,zt-z*b]),13));
  const koe=[A.aruku.x,u*17+(A.aruku.y||0),A.aruku.z];MJ=new Moji(L,b,(x,y)=>{const p=at(x,y);return[p[0],p[1],p[2],p[3]||0]},koe);const ita=sp?[new Mono('ita',0,()=>[0,TN*b,-zt,0,0,0,b])]:[];if(sp&&!still){ita[0].f=()=>{const m=nobi(((performance.now()-MJ0)/1000-.7)/.6);return[0,(TN+(1-m)*14)*b,-zt,0,0,0,b*Math.max(.001,m)]}}
- const oku=(n,X,Y,r=0)=>{const d=f*1.6/(Y-hy),p=[(X-cx)*d/f,0,cam.Z-d,0,r,0,BIT];return new Mono(n,0,()=>p)},kusa=sp?[oku('k_ochiba',w*.74,h*.80),oku('k_kinoko',w*.30,h*.795,.4)]:[oku('k_kinoko',w*.043,h*.945,.3),oku('k_kusa',w*.965,h*.93),oku('k_ochiba',w*.30,h*.965),oku('k_ochiba',w*.70,h*.955,1.2),oku('k_ishi_ko',w*.935,h*.965,.6)];
+ const oku=(n,X,Y,r=0)=>{const d=f*1.6/(Y-hy),p=[(X-cx)*d/f,0,cam.Z-d,0,r,0,BIT];return new Mono(n,0,()=>p)},kusa=sp?[oku('k_ochiba',w*.86,h*.80),oku('k_kinoko',w*.10,h*.795,.4)]:[oku('k_kinoko',w*.043,h*.945,.3),oku('k_kusa',w*.965,h*.93),oku('k_ochiba',w*.30,h*.965),oku('k_ochiba',w*.70,h*.955,1.2),oku('k_ishi_ko',w*.935,h*.965,.6)];
  cam.L=[MJ,...ita,...K,...kusa];cam.K=K;return cam});
 MJ0=performance.now();
 /* 頭の上の線とことば。いつも、その子についていく */
 const F=[];
-const tsuku=()=>{if(!d0)return;const[c,Y,f,e]=d0.cam;for(const a of F){const q=A[a.dataset.k];if(!q)continue;const Z=d0.Z-q.z,x=c+f*(q.x+(q.dx||0))/Z,y=Y+f*(e-(q.k==='konomi'?1.22:1.04)*q.u*(q.k==='nae'?20:27))/Z;a.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;a.style.opacity=1}const q=A.aruku;if(q){const Z=d0.Z-q.z;window.__koe=[c+f*q.x/Z,Y+f*(e-1.04*q.u*20)/Z]}};
+const tsuku=()=>{if(!d0)return;const[c,Y,f,e]=d0.cam;for(const a of F){const q=A[a.dataset.k];if(!q)continue;const Z=d0.Z-q.z,x=c+f*(q.x+(q.dx||0))/Z,y=Y+f*(e-(q.k==='konomi'?1.22:1.04)*q.u*(q.k==='nae'?20:27))/Z;a.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;a.style.opacity=1}const q=A.aruku;if(q){const Z=d0.Z-q.z;const x=c+f*q.x/Z,y=Y+f*(e-1.04*q.u*20)/Z,b=tsuku.b||=document.querySelector('#aoi');window.__koe=[x,y];if(b){/* 札は、題字の字のすき間に。題字と重なる高さなら、線をのばして字の上へ */
+ const at=Y+f*(e-q.u*27.5)/Z,w=b.offsetWidth/2+8;let u=at-20;for(const j of window.__ji?.()||[]){const T=j.top,B=j.bottom;if(j.left<x+w&&j.right>x-w&&T<u+6&&B>u-34)u=Math.min(u,T-12)}b.style.transform=`translate(${(x-w+8).toFixed(1)}px,${u.toFixed(1)}px)`;b.style.setProperty('--h',Math.max(8,at-u-3).toFixed(1)+'px');b.classList.add('iru')}}};
 for(const a of F){const y=()=>{const q=A[a.dataset.k];if(q)q.yobu=performance.now()};a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')y()})}
 /* 足もと：相談の前を、みんなで横切る */
 const sue=document.querySelector('#sue');
