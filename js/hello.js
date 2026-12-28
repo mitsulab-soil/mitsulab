@@ -24,8 +24,10 @@ if(st){const oku=i=>{const n=(i+K.length)%K.length;yo.scrollTo({left:n*yo.client
  yo.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();oku(at()+d)}});
  yo.addEventListener('scroll',()=>{damaru();const i=at();if(i!==mae){mae=i;kaku(i);if(ba===st)moto()}},{passive:true});kaku(0);
  window.__kohito=()=>{const i=at(),q=window.KOBI?.at(i);window.KOBI?.koe(i);if(!q?.X)return;const T=K[i].koto;iu($('.koe1',st),T[w++%T.length],q.X,q.Yf-q.hp*(q.y>0?1.3:1)-10,[...moji(st),...moji($('.towa'))])};B.forEach(b=>b.onclick=window.__kohito)}
+/* 冒頭の独り言は、鳥居と灯籠にかからない所だけ（画の中の割合 左・右・上・下）。スマホの冒頭では出さない */
+const KAGE=()=>{const W=innerWidth,H=innerHeight,k=Math.max(W/1.6,H);return[[.41,.57,.38,.58],[.02,.14,.24,.62],[.75,.86,.23,.66],[.35,.38,.42,.52],[.59,.64,.41,.53]].map(([a,b,c,d])=>({left:W/2+(a-.5)*k*1.6,right:W/2+(b-.5)*k*1.6,top:(H-k)/2+c*k-scrollY,bottom:(H-k)/2+d*k-scrollY}))};
 let saigo=performance.now()-6500;setInterval(()=>{if(document.hidden||ima>=0||performance.now()-saigo<11000)return;
- if(naka(tb)>.75){const L=[...moji(tb),...(window.__ji?.()||[]).map(q=>({left:q.left,right:q.right,top:q.top-scrollY,bottom:q.bottom-scrollY}))];for(let n=0;n<DARE.length;n++){const[d,t]=DARE[(dn+n)%DARE.length],p=window.__atama?.(d);if(p&&iu(k0,t,p[0],p[1]-6,L)){dn=(dn+n+1)%DARE.length;saigo=performance.now();return}}saigo=performance.now()-8000}
+ if(naka(tb)>.75){if(matchMedia('(max-width:760px)').matches)return;const L=[...moji(tb),...KAGE(),...(window.__ji?.()||[]).map(q=>({left:q.left,right:q.right,top:q.top-scrollY,bottom:q.bottom-scrollY}))];for(let n=0;n<DARE.length;n++){const[d,t]=DARE[(dn+n)%DARE.length],p=window.__atama?.(d);if(p&&iu(k0,t,p[0],p[1]-6,L)){dn=(dn+n+1)%DARE.length;saigo=performance.now();return}}saigo=performance.now()-8000}
  else if(naka(st)>.75){const i=at(),q=window.KOBI?.at(i);if(!q?.X||Math.abs(yo.scrollLeft-i*yo.clientWidth)>2)return;const T=K[i].koto;for(let n=0;n<T.length;n++)if(iu($('.koe1',st),T[(w+n)%T.length],q.X,q.Yf-q.hp*(q.y>0?1.3:1)-10,[...moji(st),...moji($('.towa'))])){w+=n+1;saigo=performance.now();return}saigo=performance.now()-8000}},500);
 if(kw){$('.moto',kw).onclick=moto;$('.tsugi_',kw).onclick=()=>hello(tsugi,innerWidth/2,innerHeight*.85,ba||tb)}
 /* 「hello」と打っても、届く */
