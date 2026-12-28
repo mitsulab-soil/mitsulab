@@ -34,5 +34,7 @@ let ut='';addEventListener('keydown',e=>{if(e.key==='Escape')return moto();if(!t
 const ob=$('.mt-obi');let sy=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(ba&&naka(ba)<.6)moto();if(Math.abs(y-sy)<6)return;if(y>40)damaru();ob.classList.toggle('kakure',y>sy&&y>140&&!$('#mt-nav').classList.contains('aku'));ob.classList.toggle('ue',y<40);sy=y},{passive:true});ob.classList.toggle('ue',sy<40);
 /* 札の動画：見えている間だけ。音なし */
 if(!yasumu){const io=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:s})=>{if(s){if(!v.src){v.src=v.dataset.v;v.onplaying=()=>v.classList.add('on')}v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.35});$$('video[data-v]').forEach(v=>io.observe(v))}
+/* ふちのこびっと：近づいたら読み、見えている間だけ動く */
+{const io=new IntersectionObserver(l=>l.forEach(({target:e,isIntersecting:s})=>{if(s&&e.dataset.b){e.style.backgroundImage=`url(${e.dataset.b})`;delete e.dataset.b}e.classList.toggle('iru',s)}),{rootMargin:'240px'});$$('.ko_').forEach(e=>io.observe(e))}
 let au,ab;for(const b of $$('[data-a]'))b.onclick=()=>{au||=new Audio();const o=ab===b&&!au.paused;$$('[data-a]').forEach(x=>x.classList.remove('naru'));if(o)return au.pause();if(ab!==b){ab=b;au.src=b.dataset.a}au.onended=()=>b.classList.remove('naru');b.classList.add('naru');au.play().catch(()=>b.classList.remove('naru'))};
 })();
