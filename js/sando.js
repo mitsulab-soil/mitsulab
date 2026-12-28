@@ -74,9 +74,9 @@ void main(){Qc=Q.xy;vec2 s=vec2(gl_FragCoord.x,V.y*r-gl_FragCoord.y)/r;vec2 s0=(
  vec3 k=f<=0.?kesiki(M.x,q,s,ko):f>=1.?kesiki(M.y,q,s,ko):mix(kesiki(M.x,q,s,ko),kesiki(M.y,q,s,ko),f);
  if(M.x!=M.y)k+=vec3(1.,.93,.76)*exp(-pow(t/(ha*1.5),2.))*.34*smoothstep(26.,10.,O.w);
  /* のぞき窓：その子のまわりだけ、その子の世界が先に見えている。ふちは、しずくのように景色を曲げる */
- for(int i=0;i<20;i++){if(i>=Nn)break;vec4 n=N[i];vec2 v=s-n.xy;float l=length(v);if(n.z<2.||l>n.z+9.)continue;float e=l/n.z;vec2 s2=n.xy+v*(1.-(n.w>9.5?0.:.17)*pow(min(e,1.),7.));Qc=yose((n.xy-A.xy)/A.zw);Mw=1.;
-  vec3 b=kesiki(int(n.w+.5),yose((s2-A.xy)/A.zw),s2,ko*.4);vec2 u=v/max(l,1.);float hi=dot(u,normalize(vec2(.75,-.66)));
-  b*=1.-.26*smoothstep(.80,1.,e)*(.6-.4*hi);float c=smoothstep(n.z+.9,n.z-.9,l);k*=1.-.22*exp(-pow((l-n.z)/6.,2.))*(1.-c);k=mix(k,b,c);k+=vec3(1.,.94,.80)*exp(-pow((l-n.z+1.)/1.25,2.))*(.30+.42*max(hi,0.));}
+ for(int i=0;i<20;i++){if(i>=Nn)break;vec4 n=N[i];vec2 v=s-n.xy;float l=max(abs(v.x),abs(v.y));/*shikaku*/if(n.z<2.||l>n.z+1.)continue;vec2 s2=s;Qc=yose((n.xy-A.xy)/A.zw);Mw=1.;
+  vec3 b=kesiki(int(n.w+.5),yose((s2-A.xy)/A.zw),s2,ko*.4);
+  /* 石のわくの影が、上と右から落ちる */b*=mix(.50,1.,smoothstep(0.,15.,v.y+n.z))*mix(.72,1.,smoothstep(0.,9.,n.z-v.x));k=mix(k,b,smoothstep(n.z+.5,n.z-.5,l));}
  o=vec4(k,1.);}`;
 const tsukuru=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}gl.linkProgram(p);const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i--;){const n=gl.getActiveUniform(p,i).name;u[n.replace('[0]','')]=gl.getUniformLocation(p,n)}return{p,u}};
 const Km=tsukuru(vs,fs),va=gl.createVertexArray();gl.bindVertexArray(va);

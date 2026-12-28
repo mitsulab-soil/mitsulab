@@ -1,6 +1,6 @@
 /* © mitsulab. 合言葉。冒頭の字の、仕上げの一つをはめると始まる。章ごとの石を受けとると、台のくぼみに、こつんとはまる。そろうか、Hello world! と打つと、ここは遊び場になる。
    何も保存しない・送らない・鳴らさない。頁を閉じれば、はじめから */
-(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)').matches,SP=matchMedia('(max-width:760px)'),HABA=matchMedia('(max-width:1369px),(max-height:640px)');
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)').matches,SP=matchMedia('(max-width:760px)'),/*itsumo_sita*/HABA=matchMedia('all');
 const MOJI=[...'Helloworld!'],SHO=['tobira','kaihatsu','sakuhin','shippitsu','kenkyu','seisaku','ongaku','profile','workshop','member','contact'],NA=['冒頭','開発','作品','執筆','研究','制作','音楽活動','代表プロフィール','ワークショップ','メンバーシップ','コンタクト'],KO={toki:'トキ',kaze:'フウ',yuzu:'ゆー',koumori:'コウ',megane:'メガネ',inu:'クン',kinoko:'キノコ',kaeru:'ケロ',kame:'ノコ',aoi:'碧',mimi:'ミミ',hachi:'ブン'},ID=c=>'ishi_'+(c==='!'?'k':c);
 if(window.__AK)return;window.__AK=1;const tb=$('#tobira');if(!tb||document.documentElement.classList.contains('hira'))return;
 const ATA=new Set,ISHI=[];let KB,e2={},dai=null,asobi=false,kieru=[0,-9,0,0,0,0,1e-4],now=()=>performance.now()/1000,ss=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
@@ -47,7 +47,7 @@ const oku=(i,g,k,m,W,Hh,P,X)=>{const sho=document.getElementById(SHO[i]);if(!sho
  if(g==='ushiro'){li=$$('.fudas>li',sho).find(e=>!$('.ko_',e))||$('.fudas>li',sho);if(!li)return;li.classList.add('ak_li');li.prepend(b)}else{ue=$('header',sho);ue.classList.add('ak_h');ue.prepend(b)}
  let L=[],d;const narabe=()=>{const t=SP.matches?2:3,w=W*t,h=Hh*t+(li?0:10);b.style.width=w+'px';b.style.height=h+'px';
   if(li){b.style.top=-Hh*t+'px';b.style.left=`calc(${SP.matches?50:28}% - ${w/2}px)`;return}
-  const h2=$('h2',ue),H=ue.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h2);const q=r.getBoundingClientRect(),W2=document.documentElement.clientWidth,mi=W2-(HABA.matches?12:70);
+  const h2=$('h2',ue),H=ue.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h2);const q=r.getBoundingClientRect(),W2=document.documentElement.clientWidth,mi=W2-12;
   /* 見出しの横に置けるなら横、置けなければ見出しの上の空き */
   let x=m>0?q.right+34:q.left-34-w,y=h2.offsetTop+h2.offsetHeight-h-2;if(SP.matches||x<12||x+w>mi){const ba=$('.ba',sho),k=ba&&ba.childNodes.length?ba.getBoundingClientRect().top:H.top;x=Math.max(8,Math.min(W2-w-8,W2*X/100-w/2));y=k-H.top-h-2}
   b.style.left=x-H.left+'px';b.style.top=y+'px'};narabe();

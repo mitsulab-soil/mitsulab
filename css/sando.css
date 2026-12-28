@@ -241,3 +241,9 @@ body.iri #tobira .fuku{font-size:clamp(20px,1.5vw,24px)}body.iri .ko h3{font-siz
 body.iri #hajime{padding-top:clamp(72px,10svh,110px)}body.iri #hajime>header{margin-bottom:clamp(14px,1.8vw,24px)}
 @media(max-width:760px){body.iri .sho h2,body.iri .towa h2{font-size:29px}body.iri #hajime>header h2{font-size:26px}body.iri .towa p,body.iri .sho>header p,body.iri .bun p,body.iri #hajime .bun p,body.iri #member p,body.iri .nen :is(dt,dd),body.iri .tsugi a:not(.osu){font-size:15.5px;line-height:1.9}
  body.iri #tobira .fuku{font-size:17px}body.iri #sengen h3{font-size:26px}body.iri .fuda b,body.iri .hondana b{font-size:22px!important}body.iri .s8-tb td{font-size:14px}body.iri .hoka{font-size:14.5px}}
+
+/*migi_kage*/@media(min-width:1181px){#tobira{background:radial-gradient(ellipse 19% 20% at 90% 77%,#0b0e148a 0,#0b0e145c 45%,#0b0e1400 100%)}}
+/* 執筆の四枚（三冊＋図鑑シリーズ。V35）。棚の石は四枚ひと続き */
+@media(min-width:1181px){.hondana.yon{--p:clamp(10px,1.3vw,20px)}.hondana.yon>li:nth-child(n){width:calc((100% - 3*var(--g))/4)}.hondana.yon>li:nth-child(n) .ga::after{left:calc(-1*var(--p) - var(--g)/2);right:calc(-1*var(--p) - var(--g)/2)}.hondana.yon>li:first-child .ga::after{left:calc(-1*var(--p))}.hondana.yon>li:last-child .ga::after{right:calc(-1*var(--p))}}
+@media(min-width:761px) and (max-width:1180px){.hondana.yon{width:min(760px,100vw - 2*var(--yo))}.hondana.yon>li:nth-child(n){width:calc((100% - var(--g))/2)}.hondana.yon>li:nth-child(odd) .ga::after{left:calc(-1*var(--p));right:calc(-1*var(--p) - var(--g)/2)}.hondana.yon>li:nth-child(even) .ga::after{left:calc(-1*var(--p) - var(--g)/2);right:calc(-1*var(--p))}}
+.hondana.yon>li:nth-child(4){--kk:-60px}
