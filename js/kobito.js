@@ -107,10 +107,12 @@ hako('kanban',[[-.5,-.02,-.035,1,.2,.07,'b98550'],[-.46,.02,.035,.92,.12,.006,'f
 /* 題字のブロック：面を一段もりあげて、縁に光が当たる */
 const JI={H:['10001','10001','10001','11111','10001','10001','10001'],e:['01110','10001','11111','10000','01110'],l:['10','10','10','10','10','10','01'],o:['01110','10001','10001','10001','01110'],w:['10001','10001','10101','10101','01010'],r:['10110','11001','10000','10000','10000'],d:['00001','00001','01101','10011','10001','10001','01111'],'!':['1','1','1','1','1','','1']},JW={},JB={};
 for(const ch in JI){const g=JI[ch],H=g.length;JB[ch]=[];JW[ch]=Math.max(...g.map(a=>a.length));g.forEach((a,r)=>[...a].forEach((v,i)=>{if(v==='1')JB[ch].push([i,H-1-r,(i*7+r*13+ch.charCodeAt(0)*3+i*r)%11%4])}))}
+/* 題字は木：朝の光を受けた、桂の積み木の色。段ごとに木目のむら */
+const KI=(c,p)=>{const l=(c[0]+c[1]+c[2])/3,m=.93+.09*Math.sin(p[1]*1.7+p[0]*.22+p[2]*.6);return[.80*l*m,.50*l*m,.245*l*m]};
 /* 共通部品の束（buhin.bin）：題字の積み木・きのこ・草・落ち葉。1 粒＝1 bit の物差しは、こびっとと同じ */
 if(buhinP){let b=await(await buhinP).arrayBuffer();{const h=new Uint8Array(b,0,2);if(h[0]===31&&h[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
  const hn=new DataView(b).getUint32(0,true),J2=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,hn))),A=new Uint8Array(b,4+hn),n=J2.n,C2=J2.pal.map(hex);
- for(const m in J2.idx)kata(m,()=>{const[s,c,ox,oy,oz,g]=J2.idx[m],ji=m[0]!=='k'?1.30:1;for(let j=s;j<s+c;j++){const D=A[j],hk=D&8,ax=(D&7)>>1,sg=D&1?-1:1,p=[A[3*n+j]+ox,A[n+j]+oy,A[2*n+j]+oz],ao=A[4*n+j],co=C2[A[5*n+j]],u=(ax+1)%3,v=(ax+2)%3,q=V.length/9,nx=ax===0?sg:0,ny=ax===1?sg:0,nz=ax===2?sg:0,f=hk?2.6:ji*(.965+((p[0]*7+p[1]*13+p[2]*5)%7+7)%7*.01),a4=[];
+ for(const m in J2.idx)kata(m,()=>{const[s,c,ox,oy,oz,g]=J2.idx[m],ji=m[0]!=='k'?1.30:1;for(let j=s;j<s+c;j++){const D=A[j],hk=D&8,ax=(D&7)>>1,sg=D&1?-1:1,p=[A[3*n+j]+ox,A[n+j]+oy,A[2*n+j]+oz],ao=A[4*n+j],co=ji>1?KI(C2[A[5*n+j]],p):C2[A[5*n+j]],u=(ax+1)%3,v=(ax+2)%3,q=V.length/9,nx=ax===0?sg:0,ny=ax===1?sg:0,nz=ax===2?sg:0,f=hk?2.6:ji*(.965+((p[0]*7+p[1]*13+p[2]*5)%7+7)%7*.01),a4=[];
   for(let e=0;e<4;e++){const r=[p[0],p[1],p[2]],a=ao>>(e*2)&3,k=AO[a]*f;a4.push(a);if(sg>0)r[ax]++;if(e===1||e===2)r[u]++;if(e>1)r[v]++;V.push(r[0]*g,r[1]*g,r[2]*g,nx,ny,nz,co[0]*k,co[1]*k,co[2]*k)}
   I.push(...(a4[0]+a4[2]<a4[1]+a4[3]?[1,2,3,1,3,0]:[0,1,2,0,2,3]).map(e=>q+e))}})}
 /* 字は明るく。足もとの灯りは、その文字を八つの 0 と 1 で表す（ASCII） */
