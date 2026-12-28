@@ -109,7 +109,7 @@ let hi=1,oso=0,mt=0,haya=0;const wa=n=>{requestAnimationFrame(wa);if(document.hi
   if(s.bt){const v=(n-s.bt)/650;if(v<1)b=Math.max(b,s.b*(1-ss(0,1,v)));else s.bt=0}
   const ho=+s.e.dataset.h||.22,hodo=s.ten?1:ss(ho,ho+.62,su),nige=ss(ho+.35,ho+1.1,su),z=yasumu?0:s.ten?su*.35:ss(ho-.06,ho+1.6,su)*1.05+Math.max(0,su-ho-1.6)*.05;
   const dogu=s.m||0,sway=s.k_>.5?.25:1,hat=dogu===5?1:0;
-  const o={w:W,h:he>vh*.9?vh:he,y,b:yasumu?(b>.5?1:0):b,s:hodo,a:(s.ten?.42:1)*(1-.62*nige)*(q.bottom<H?ss(0,H*.5,q.bottom):1),nokori:1-.55*nige,k:[qx*.10*sway*(yasumu?0:1),qy*.06*sway*(yasumu?0:1)+hat*.30,z+hat*.18],t:yasumu?0:n/1000,top:ue>0?q.top:-999,mz:dogu===6?(SP?70:120):0};
+  const o={w:W,h:he>vh*.9?vh:he,y,b:yasumu?(b>.5?1:0):b,s:hodo,a:(s.ten?.2:1)*(1-.82*nige)*(q.bottom<H?ss(0,H*.5,q.bottom):1),nokori:1-.55*nige,k:[qx*.10*sway*(yasumu?0:1),qy*.06*sway*(yasumu?0:1)+hat*.30,z+hat*.18],t:yasumu?0:n/1000,top:ue>0?q.top:-999,mz:dogu===6?(SP?70:120):0};
   if(s===S[0])o.kage=t0<0?0:ss(500,1500,n-t0)*(1-ss(.1,.5,su));if(s.ten){o.a*=ss(0,.6,iri)}
   if(o.a>.01)kaki.push([s,o]);
   const k=s.ten?0:(1-ss(ho-.1,ho+.12,su))*(ue>0?ss(.86,1,iri):1)*(b>.02&&s!==S[0]?1-ss(.02,.3,b):1);if(Math.abs((s.k_??-1)-k)>.004){s.k_=k;s.e.style.setProperty('--k',k.toFixed(3));if(s===S[0])$('#tobira').style.setProperty('--k',k.toFixed(3))}}

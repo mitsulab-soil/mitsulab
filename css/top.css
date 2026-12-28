@@ -190,5 +190,11 @@ main{position:relative;z-index:1}.mt-soko{position:relative;z-index:2}
 @media(max-width:760px){.db{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 18px}.sekai>.bun{padding-top:56svh}}
 .rittai #tobira .e::after{display:none}
 @media(min-width:1001px){#tobira .na .umu,#tobira .na .umu+p{display:inline-block;margin:8px .3em 0}#tobira .na .ho{margin-top:2px}#tobira .na .narabi{margin-top:12px}}
-@media(max-width:760px){#tobira .na .fuku{font-size:27px;letter-spacing:.05em}#tobira .na .umu,#tobira .na .umu+p{font-size:16px;line-height:1.65;margin-top:3px}#tobira .na .ho{display:none}#tobira .na .narabi{margin-top:8px}}
+@media(max-width:760px){#tobira .na .fuku{font-size:27px;letter-spacing:.05em}#tobira .na .umu,#tobira .na .umu+p{font-size:16px;line-height:1.65;margin-top:3px}#tobira .na .ho{font-size:15.5px;line-height:1.55;margin-top:3px}#tobira .na .ho br,#tobira .na .ho i{display:none}#tobira .na .umu+p br{display:none}#tobira .na .umu+p{white-space:nowrap;letter-spacing:0}#tobira .na .narabi{margin-top:8px}}
 @media(max-width:760px){.db button{font-size:15.5px;letter-spacing:0;white-space:nowrap;padding:6px 0}#tobira .na .osu{min-height:48px;padding:6px 22px}#tobira .na .umu,#tobira .na .umu+p{font-size:15.5px;line-height:1.55}}
+#tobira .na .ho i{font-style:normal}
+#tobira .na .narabi{gap:10px 14px}
+#tobira .na .narabi .iku{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;border:0;border-radius:3px;background:#12181b;color:#fff;font-weight:700;text-decoration:none;text-shadow:none}
+.db button{border-bottom-color:#fffc;font-weight:600;text-shadow:0 0 3px #000c,0 1px 10px #000b}
+@media(min-width:1001px){.otono a,.toi a,.risuto a span,.risuto .hoka,.risuto .hoka a,.honba .dan p,.honba .ne,.shiki small{font-size:16.5px;line-height:1.75}main .to,.dogu p,.futa>p,.hito p{font-size:17px}}
+@media(max-width:760px){.otono a,.toi a,.risuto a span,.risuto .hoka,.honba .dan p,.shiki small{font-size:16px}#tobira .na .narabi .iku{padding:6px 16px}.db button{font-size:16px}}
