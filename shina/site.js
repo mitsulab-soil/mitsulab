@@ -6,7 +6,6 @@ const books=[
 ['きょうは図鑑','日付からページを開く、一日ごとの図鑑。',1],
 ['さよなら図鑑','別れの日の記憶を、風景やしぐさからたどります。',1],
 ['わすれもの図鑑','日々の暮らしに置き忘れたものを探します。',1],
-['たねの面接','植物と出会い、育て方を知るための小さな物語。',1],
 ['ばんどう札所図鑑','坂東の札所を巡る、境内の絵の図鑑。',0],
 ['さいこく札所図鑑','西国の札所を、一寺ずつ箱庭に描きました。',0]]
 const services=[
@@ -15,7 +14,7 @@ const services=[
 ['アプリ開発','Applications','まち歩き、学習、施設案内のWebアプリ','町の中で目印を見つけ、気づいたことを記録する。現場での体験を、スマートフォンで使える道具に仕立てます。','town.webp','まちの観察帳 ｜ 自社試作']]
 const $=s=>document.querySelector(s)
 const prices=['描く範囲・点数・用途からお見積もり','約2週間　／　制作の月額料金なし','機能・画面数・更新方法からお見積もり']
-const paths=['jobs','chichibu','year','first','today','goodbye','forgotten','seed','bando','saikoku']
+const paths=['jobs','chichibu','year','first','today','goodbye','forgotten','bando','saikoku']
 const thumbnails=['おしごと図鑑4.jpg','web.jpg','town.webp']
 $('#list').innerHTML=services.map(([n,e,d],i)=>i===1?'':`<button onclick="show('s${i}')">
 <span class="frame"><img src="${thumbnails[i]}" alt=""></span>

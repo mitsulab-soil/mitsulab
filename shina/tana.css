@@ -213,7 +213,7 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
 .fuda3{padding:30px var(--yoko) clamp(56px,5.2vw,80px)}.fuda3>div{display:flex;flex-direction:column;align-items:center;text-align:center}
 .fuda3 b{font:500 24px/1.5 var(--min);letter-spacing:.04em;font-feature-settings:"palt"}.fuda3 .mei{text-decoration:none}.fuda3 .mei:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}.fuda3 .subject{display:block;font-size:15px;line-height:1.7}.fuda3 small{font-size:13px;line-height:1.9;color:#4a4f45}
 .fuda3 .solid{min-height:48px;margin-top:6px;padding-inline:24px;font-size:14px}
-.tane-e{text-align:center}
+
 .hashi>img{width:min(100%,430px);justify-self:center;padding:12px;background:var(--ita);border-radius:5px;box-shadow:inset 0 0 0 1px #8a5a3440,inset 0 0 0 11px #d3a870,0 26px 30px -20px #5a3c0a80}.hashi{align-items:center}
 
 /* ═════ 日本の町 ═════ */
