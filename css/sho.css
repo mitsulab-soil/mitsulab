@@ -46,3 +46,5 @@ body.iri .hondana{--p:clamp(10px,1.3vw,20px)}
 @media(min-width:1181px){.futa{--z:14.645px}}
 @media(max-width:760px){.fudas,.hondana{--z:15.3px}.towa p{margin-inline:auto}.pro .bun{width:round(down,100%,15.5px)}
  /* 宣言：スマホの横書きは、行を決めずに一続きの文で流す（縦書きは元のまま） */#sengen{padding-inline:calc((100vw - round(down,100vw - 50px,15.3px))/2 - .2px)}#sengen :is(.mf,.hi1) p :is(span,b.bk){display:inline}}
+/* ゲーム：短い前書きは、箱ごとまん中に */
+#game>header p:not(#x_#x_){width:fit-content!important;max-width:100%}

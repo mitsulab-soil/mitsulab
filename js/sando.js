@@ -118,4 +118,7 @@ const wa=n=>{requestAnimationFrame(wa);if(document.hidden){mt=0;return}const dt=
   /* 景色が止まっている間は、窓のまわりだけを描き直す（軽い） */
   const ku=MD.map(q=>[q.x,q.y,q.r+11,q.k]);if(bubun){gl.enable(gl.SCISSOR_TEST);for(const q of[...ku,...mdm.filter(o=>!ku.some(q=>q[3]===o[3]&&Math.hypot(q[0]-o[0],q[1]-o[1])+o[2]<=q[2]))]){const x=Math.floor((q[0]-q[2])*r),y=Math.floor((H-q[1]-q[2])*r),d=Math.ceil(q[2]*2*r)+2;gl.scissor(x,y,d,d);gl.drawArrays(gl.TRIANGLES,0,3)}gl.disable(gl.SCISSOR_TEST)}else gl.drawArrays(gl.TRIANGLES,0,3);mdm=ku}
  if(ugoku&&n>3500){oso=oso*.95+dt*.05;if(oso>22&&hi>.5&&n-haya>1400){hi*=.82;haya=n;sage=1}}};
+/* ── 章の印つきで開いた時 */if(location.hash.length>1&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){/* なめらかな送りが、読み込みの途中で切れることがある（Safari）。読み終えたら、章の頭へ */
+ let te=0;const t=()=>te=1,E2=['wheel','touchstart','keydown'];for(const e of E2)addEventListener(e,t,{once:true,passive:true});R.style.scrollBehavior='auto';
+ const f=()=>requestAnimationFrame(()=>{if(!te)try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()}catch{}requestAnimationFrame(()=>R.style.scrollBehavior='')});document.readyState==='complete'?f():addEventListener('load',f,{once:true})}
 c.addEventListener('webglcontextlost',()=>{R.classList.add('hira');c.remove()});requestAnimationFrame(wa)})();
