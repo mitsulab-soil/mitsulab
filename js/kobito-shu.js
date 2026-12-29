@@ -106,3 +106,30 @@ export const MONO={
  gita:t=>t.b(-6,3,5,6,7,2,PO).b(-7,4,5,1,5,2,PO2).b(0,4,5,2,5,2,PO).b(2,3,5,3,6,2,PO).f(-2,5,3,3,KK).f(-5,5,1,3,KK).b(5,6,6,9,1,1,KK).b(14,5,5,3,3,2,PO2),
  sero:t=>t.b(-3,-3,5,7,6,3,CE).b(-2,3,5,5,3,3,CE).b(-3,6,5,7,4,3,CE).fs(3,-1,1,4,CE2).f(-1,3,3,1,PO).b(0,4,8,1,7,1,NO).b(0,11,6,1,9,1,NO).b(-1,20,5,3,3,2,CE2).b(0,-5,6,1,2,1,'cfcfcf'),
  yumi:t=>t.b(-10,0,0,17,1,1,KK).b(-10,-1,0,16,1,1,'f2ead8').b(6,-1,0,1,1,1,NO)};
+/* フミとカタリ（2026-12-29 本人の決定：二人とも一の姿）。粒の細かさ・顔・手足の作りは、ほかの子と同じ */
+{const SK='f6cca2',NOSE='dea87e',HOHO='f09c84';
+const m3=(...c)=>(x,y,z)=>c[(((x+31)*73856093^(y+31)*19349663^(z+31)*83492791)>>>0)%97%c.length];
+const nk=(L,hy,w=3)=>({kind:'hito',L,hy,B:hy-L,pv:{legL:[-1,L,.5],legR:[2,L,.5],armL:[-w,hy-1,.5],armR:[w+1,hy-1,.5],body:[.5,L,.5],head:[.5,hy,.5]}});
+/* 顔：ほほ・目・鼻の並びは、ミミやナエと同じ。b＝あごの高さ */
+const kao=(t,b)=>t.rb(-4,b,-3,9,7,8,SK,3).fs(2,b+2,1,2,ME).f(0,b+1,1,1,NOSE).fs(3,b+1,1,1,HOHO);
+const ashi=(L,c,k,e)=>({legL:t=>t.b(-2,0,-1,2,L,3,(x,y)=>y<1?k:c).b(-2,0,2,2,1,1,k),legR:t=>t.b(1,0,-1,2,L,3,(x,y)=>y<1?k:c).b(1,0,2,2,1,1,k)});
+const ude=(w,hy,n,c,e)=>{const f=s=>t=>t.b(s>0?w+1:-w-2,hy-n,-1,2,n,3,(x,y)=>y===hy-n?SK:y===hy-n+1&&e?e:typeof c==='function'?c(x,y):c);return{armL:f(-1),armR:f(1)}};
+
+/* ── フミ 1：とじ本の子。体が一冊の本。前とうしろが表紙、わきと裾は紙の重なり、片がわに糸の綴じ目、背に題の札 */
+const AI='3f5673',AI2='4a6381',KAMI=m3('f3ead6','eee3cc','f3ead6','e9dcc2'),SUMI=y=>'2b2a30',ITO='f4ecd8',BEN='b4472f';
+const book=(t,L)=>t.b(-4,L,-2,9,6,6,(x,y,z)=>{const omote=z===3||z===-2;
+  if(omote){if(z===3&&x===3)return y%2===0?ITO:AI2;if(z===-2&&x===-3)return y%2===0?ITO:AI2;if(z===-2&&x>=0&&x<=1&&y>L)return'f3ead6';return AI}
+  return x===4||x===-4||y===L?((z&1)?'d9caac':'f3ead6'):'f3ead6'});
+const okappa=(t,b,c)=>t.rb(-5,b+4,-4,11,6,9,(x,y,z)=>z===4&&y<b+5&&Math.abs(x)<4?undefined:c(y),2).s(5,b,-3,1,4,6,(x,y)=>c(y)).b(-4,b-1,-5,9,8,2,(x,y)=>c(y)).b(-5,b,-4,11,5,3,(x,y)=>c(y)).b(-4,b+4,4,9,2,2,(x,y)=>y===b+4&&Math.abs(x)===4?undefined:c(y));
+const F1={nk:nk(3,9,4),kata:{...ashi(3,'5b5750','2a2725'),...ude(4,9,5,AI2,ITO),
+  body:t=>book(t,3).b(-3,8,-1,7,1,4,'f3ead6'),
+  head:t=>{kao(t,9);okappa(t,9,SUMI);return t.b(2,19,-1,2,3,1,BEN).b(2,21,-1,2,1,1,'c9573c')}}};
+
+/* ── カタリ 1：夕空のマントの子。裾は、日の沈むころの空の色。両わきに、まるく結んだ髪 */
+const YU=y=>['efb06f','eda06c','dd8a75','c37b84','a3748f','86709a','746a98','746a98'][Math.max(0,Math.min(7,y-2))],KAM='54374a';
+const maru=(t,b)=>t.s(5,b+3,-2,3,4,4,(x,y,z)=>(Math.abs(x)===7)+(y===b+3||y===b+6)+(z===-2||z===1)>1?undefined:KAM);
+const K1={nk:nk(3,10),kata:{...ashi(3,'4b3a3f','33272b'),...ude(4,10,5,(x,y)=>YU(y)),
+  body:t=>{for(let y=2;y<10;y++){const w=y<4?5:y<8?4:3,z0=y<4?-4:-3,z1=y<4?4:3;t.rb(-w,y,z0,w*2+1,1,z1-z0+1,()=>YU(y),2)}return t.b(-3,9,3,7,1,1,'f3dfb8').b(0,8,4,1,1,1,'f3dfb8')},
+  head:t=>{kao(t,10);t.rb(-5,14,-4,11,6,9,(x,y,z)=>z===4&&y<15&&Math.abs(x)<4?undefined:KAM,2).b(-5,10,-4,11,5,3,KAM).b(-4,9,-4,9,2,2,KAM).b(-4,14,4,5,2,2,KAM).b(1,15,4,4,1,2,KAM);return maru(t,12)}}};
+
+Object.assign(SHU,{fumi:F1,katari:K1})}
