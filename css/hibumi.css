@@ -1,4 +1,4 @@
-/* 世界のつくりかた（js/hibumi.js）。文は本物の文字のまま、石の上に。PC は三列でひと画面、狭い画面は二列、スマホは一列 */
+/* 世界のひろげかた（js/hibumi.js）。文は本物の文字のまま、石の上に。PC は三列でひと画面、狭い画面は二列、スマホは一列 */
 .sho.sengen{padding-top:clamp(104px,13svh,140px)}
 .hi{position:relative;isolation:isolate;width:min(1240px,100vw - 2*var(--yo));left:50%;translate:-50%;margin:34px 0 96px;color:#2b2118;text-shadow:0 1px 0 #fff6de8c}
 .hi_c{position:absolute;z-index:-1;max-width:none;display:block;pointer-events:none}.hi_k{position:absolute;z-index:1;pointer-events:none}

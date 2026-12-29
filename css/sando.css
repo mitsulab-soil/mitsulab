@@ -251,3 +251,6 @@ body.iri #hajime{padding-top:clamp(72px,10svh,110px)}body.iri #hajime>header{mar
 /* 冒頭の一行（2026-12-29 本人） */
 #tobira .shin{margin:14px 0 0;font:600 clamp(24px,2.5vw,40px)/1.5 var(--min);letter-spacing:.08em;text-shadow:0 0 3px #0a0b09cc,0 1px 12px #0a0b09cc,0 0 28px #0a0b0999}
 @media(max-width:760px){#tobira .shin{font-size:21px;letter-spacing:.04em;margin-top:10px}}
+
+/* 切れ目のある札の題は、スマホでは切れ目で二行に（矢印だけが次の行に落ちないように） */
+@media(max-width:760px){.fudas b .ori_>span:first-child:not(:last-child){display:block}}

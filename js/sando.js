@@ -94,7 +94,7 @@ window.SANDO={hello(m,px,py){if(m===m1)return;const n=performance.now();if(RAD(n
 const ari=()=>{const b=E.hare?.b||(SP?.5:1.6),k=Math.max(W/b,H);return[(W-b*k)/2,(H-k)/2,b*k,k]};
 let px=0,py=0,qx=0,qy=0;addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;sawa=performance.now();if(e.pointerType==='touch')return;px=e.clientX/W-.5;py=e.clientY/H-.5},{passive:true});let sawa=-1e9,gx=0,gy=0;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
-yomu('hare').catch(e=>{console.warn(e)});setTimeout(()=>yomu('yuu').catch(()=>{}),900);
+yomu('hare').catch(e=>{console.warn(e)});/*ato_yuu*/{let z=0;const f=()=>{if(z++)return;yomu('yuu').catch(()=>{})};if($('#tobira')&&document.querySelector('script[src*="js/kobito.js"]')){addEventListener('kobito',()=>setTimeout(f,300),{once:true});addEventListener('scroll',f,{once:true,passive:true});setTimeout(f,6000)}else setTimeout(f,900)}
 /* 章：[入り口, 光（0 朝 → 1 夕）, 影]。章から章へ、少しずつ移る */
 const T1=$('#tobira'),SHO=(T1?[['#tobira',0,0],['#hajime',.03,.18],['#sengen',.08,.20],['#kobitto',.12,.14],['#kaihatsu',.22,.16],['#sakuhin',.34,.16],['#shippitsu',.46,.16],['#kenkyu',.58,.16],['#seisaku',.70,.15],['#ongaku',.82,.15],['#profile',.92,.16],['#workshop',1,.16],['#contact',1,.24]]:[['body',.8,.36]]).map(([q,x,g])=>({e:$(q),x,g})).filter(s=>s.e);
 /* 木陰を落とす字のかたまり */
