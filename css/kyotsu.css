@@ -47,6 +47,6 @@ html:has(.mt-obi){scroll-padding-top:72px}
 :is(p,li:not(.e),dd,figcaption,blockquote):not(.kan,.ka,.kb_,.kn,.mi,.koe1,.tsugi,.ei),.fuda .ji>span,.hondana a>span:last-child,.nedan span{text-wrap:wrap!important;word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
 :is(p,li:not(.e),dd,figcaption,blockquote):not(.kan,.ka,.kb_,.kn,.mi,.koe1,.tsugi,.ei,.en,.bu,.fu,.fuku,.tsuzuki p,.chizu p,.chi *,.na p,.s8-go,.mo-fuda p,.air24 *,.hito>figure *,.fk-atama p:not(.hito),.michi404 p,main>header>p,body>p,body>div>p,footer *,nav *),.fuda .ji>span,.hondana a>span:last-child,.nedan span{text-align:justify!important}
 @media(min-width:761px){.mk-contact-form p.mk-note.mk-note{text-align:center!important}}
-/* 英語の論文名の行は、左にそろえるだけ（字間が大きく開くため） */
-:is(li,.fk h3~p):has(>a[href*="doi.org"]:first-child):not(.x_#x_),.refs24 p:not(.x_#x_){text-align:start!important}
+/* 英語の文と論文名・展覧会の一覧は、左にそろえるだけ（字間が大きく開くため） */
+:is(li,.fk h3~p):has(>a[href*="doi.org"]:first-child):not(.x_#x_),li[data-r]:not(.x_#x_),.tj-ji p:not(.x_#x_),[lang=en] :is(p,li):not(.x_#x_),p.tb-t:not(.x_#x_),p[lang=en]:not(.x_#x_){text-align:start!important}
 p span[style*=nowrap]{white-space:normal!important}
