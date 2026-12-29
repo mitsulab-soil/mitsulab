@@ -90,7 +90,7 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.
 let m0=0,m1=0,kt=-1e9,ox=0,oy=.45,oz=1.6,lx=.5,ly=.35,kaeri=0;
 const RAD=n=>{const x=Math.max(0,n-kt)/1000;return yasumu?99:x*x*7.5+x*3.2};
 const moto=(px,py)=>{const a=ari();const q=[(px-a[0])/a[2],(py-a[1])/a[3]],z=Math.min(6,Math.max(1,.495/Math.max(.08,q[1]-HOR)));ox=(q[0]-.5)*a[2]/a[3]*z;oy=(q[1]-HOR)*z;oz=z};
-let koori=0,Tk=0,Td=0;/* nokosu＝札の章で、背景だけを変えている間 */
+let sage=0,koori=0,Tk=0,Td=0;/* nokosu＝札の章で、背景だけを変えている間 */
 window.SANDO={nokosu:0,hello(m,px,py){if(m===m1)return;koori=0;const n=performance.now();if(RAD(n)>9||1){m0=m1}m1=m;kt=n;th=n;moto(px??W/2,py??H*.85);ugo=1;R.classList.toggle('kawatta',!!m)},modoru(px,py){this.hello(0,px,py)},get ima(){return m1},yure(){th=performance.now()}};
 const ari=()=>{const b=E.hare?.b||(SP?.5:1.6),k=Math.max(W/b,H);return[(W-b*k)/2,(H-k)/2,b*k,k]};
 let px=0,py=0,qx=0,qy=0;addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;sawa=performance.now();if(e.pointerType==='touch')return;px=e.clientX/W-.5;py=e.clientY/H-.5},{passive:true});let sawa=-1e9,gx=0,gy=0;
@@ -101,7 +101,7 @@ const T1=$('#tobira'),SHO=(T1?[['#tobira',0,0],['#sengen',.08,.20],['#kobitto',.
 /* 木陰を落とす字のかたまり */
 const JI=[...document.querySelectorAll(T1?'#tobira .na,main .sho>header,main .bun,main .sho>h3,main .kyoku,main .li,main .hoka,main .tsugi,main .hito,main #sengen>*,main .towa':'main header,main .fk')];const KW=()=>document.querySelectorAll('.kawari.on:not(.usui)>p,.kawari.on>.kn,.kawari.on .moto');const Jr=new Float32Array(16),Ja=new Float32Array(4);
 let mdm=[],vx=0,vz=0,vg=0,t0=-1,mae='',mt=0,oso=16,haya=0;
-const wa=n=>{requestAnimationFrame(wa);if(document.hidden){mt=0;return}const dt=mt?Math.min(60,n-mt):16;mt=n;if(!E.hare?.ok)return;if(t0<0){t0=n;R.classList.add('deta')}
+const wa=n=>{requestAnimationFrame(wa);if(document.hidden){mt=0;return}const dt=mt?Math.min(60,n-mt):16;mt=n;if(!E.hare?.ok)return;/* 細かさを下げるのは、描く直前に。描いたあとに幅を変えると、画が消えて黒くなる */if(sage){sage=0;nao()}if(t0<0){t0=n;R.classList.add('deta')}
  qx+=(px-qx)*.06;qy+=(py-qy)*.06;const vh=H,mo=(a,b,k)=>Math.abs(b-a)<4e-4?b:a+(b-a)*(1-Math.exp(-dt/1000*k));
  /* いまどの章の、どこを歩いているか：光と影は、つぎの章の値へ向かって少しずつ。歩みは、頁の頭から終わりまで一続き */
  let i=0;const Y=SHO.map(s=>s.e.getBoundingClientRect().top/vh);for(let j=1;j<SHO.length;j++)if(Y[j]<.52)i=j;
@@ -117,5 +117,5 @@ const wa=n=>{requestAnimationFrame(wa);if(document.hidden){mt=0;return}const dt=
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindVertexArray(va);{const u=Km.u;gl.useProgram(Km.p);kyo(u);gl.uniform4f(u.O,ox,oy,oz,ta);gl.uniform2i(u.M,m0,m1);gl.uniform4f(u.Q,(gx-a[0])/a[2],(gy-a[1])/a[3],0,1);gl.uniform1i(u.Nn,MD.length);if(MD.length)gl.uniform4fv(u.N,MD.flatMap(q=>[q.x,q.y,q.r,q.m]));
   /* 景色が止まっている間は、窓のまわりだけを描き直す（軽い） */
   const ku=MD.map(q=>[q.x,q.y,q.r+11,q.k]);if(bubun){gl.enable(gl.SCISSOR_TEST);for(const q of[...ku,...mdm.filter(o=>!ku.some(q=>q[3]===o[3]&&Math.hypot(q[0]-o[0],q[1]-o[1])+o[2]<=q[2]))]){const x=Math.floor((q[0]-q[2])*r),y=Math.floor((H-q[1]-q[2])*r),d=Math.ceil(q[2]*2*r)+2;gl.scissor(x,y,d,d);gl.drawArrays(gl.TRIANGLES,0,3)}gl.disable(gl.SCISSOR_TEST)}else gl.drawArrays(gl.TRIANGLES,0,3);mdm=ku}
- if(ugoku&&n>3500){oso=oso*.95+dt*.05;if(oso>22&&hi>.5&&n-haya>1400){hi*=.82;haya=n;nao()}}};
+ if(ugoku&&n>3500){oso=oso*.95+dt*.05;if(oso>22&&hi>.5&&n-haya>1400){hi*=.82;haya=n;sage=1}}};
 c.addEventListener('webglcontextlost',()=>{R.classList.add('hira');c.remove()});requestAnimationFrame(wa)})();

@@ -262,6 +262,9 @@ body .osu.osu:is(:hover,:focus-visible){background:#ffd9c4}.osu.osu:hover::after
 /* ── 名前の下の一言は、「、」で折る（2026-12-29） */
 #kobitachi .kan{word-break:keep-all!important;line-break:strict;overflow-wrap:anywhere;text-wrap:balance!important;text-align:center!important}
 @media(max-width:760px){body.zu_ .towa p:not(.x_#x_){text-align:center!important;width:auto}#kobitachi .ko{left:0;right:0;width:auto;max-width:none;margin:0 auto;padding:0 20px;box-sizing:border-box}}
+/* ── 下の頁の札：スマホは縦に並べる（2026-12-29） */
+@media(max-width:760px){.fukami .fk .fk-fuda .fudas:not(#x_){--g:calc((100vw - var(--w))/4);flex-direction:column;flex-wrap:nowrap;align-items:center;gap:var(--g);overflow:visible;scroll-snap-type:none;margin:0 calc(-1*var(--yo))!important;padding:32px 0 0}.fk-fuda .fudas>li:nth-child(n+2) .ko_{display:none}.fk-fuda .fuda[href*="tool="] b{font-size:min(23px,6.1vw)}}
+/* 縦の札ここまで */
 /* ── 札のまわりのこびっと：触れると背景が変わる（2026-12-29） */
 .sawaru_{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,48px);height:max(100%,48px);margin:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.sawaru_:focus-visible{outline:2px solid #fbf7ec;outline-offset:2px}
 .ko_:not(.yuku_):has(.sawaru_[aria-pressed=true]){translate:0 -4px}.ko_:not(.yuku_){transition:translate .18s ease-out}.yuku_>i:has(.sawaru_:is(:hover,:focus-visible)){animation-play-state:paused}
