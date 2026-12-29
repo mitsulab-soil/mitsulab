@@ -36,3 +36,13 @@ body.iri .hondana{--p:clamp(10px,1.3vw,20px)}
 /* 『環世界の拡張』の表紙：まん中の穴から、コウが顔を出す（案6 と同じ。表紙の絵には触れない） */
 .ana{position:absolute;left:38.1%;top:51.9%;width:23.8%;height:15%;border-radius:50%;overflow:hidden}.ana i{position:absolute;left:-22%;width:144%;aspect-ratio:108/102;bottom:-28%;background:url(../img/fuchi/nozoku_koumori.webp) 0 0/2400% 100% no-repeat;--n:24;--e:104.348%;animation:ko_ 4s steps(24) infinite,ana 12s ease-in-out infinite}@keyframes ana{0%,8%{transform:translateY(105%)}16%,84%{transform:none}92%,100%{transform:translateY(105%)}}
 @media(prefers-reduced-motion:reduce){.kyu.suberu .fsa,.fya svg{transition:none}.ana i{animation:none;background-position-x:52.17%}}
+/* ── 文の右端をそろえる（2026-12-29） */
+.sho>header p:not(.ei),.hoka,.jt{width:round(down,100%,1em);margin-inline:auto!important}
+.towa p{width:round(down,100%,1em)}
+.fudas{--z:15.97px}.fudas .fuda .ji{left:0;right:0;margin-inline:auto;width:calc(round(down,100% - 2*var(--m) - 9.5%,var(--z)) + .3px)}
+.hondana{--z:15.97px}.hondana a>:is(small,b,span:last-child){width:calc(round(down,100%,var(--z)) + .3px);margin-inline:auto}
+.hondana a>b{white-space:nowrap}
+.pro .bun{width:round(down,100%,16px);margin-inline:auto}
+@media(min-width:1181px){.futa{--z:14.645px}}
+@media(max-width:760px){.fudas,.hondana{--z:15.3px}.towa p{margin-inline:auto}.pro .bun{width:round(down,100%,15.5px)}
+ /* 宣言：スマホの横書きは、行を決めずに一続きの文で流す（縦書きは元のまま） */#sengen{padding-inline:calc((100vw - round(down,100vw - 50px,15.3px))/2 - .2px)}#sengen :is(.mf,.hi1) p :is(span,b.bk){display:inline}}

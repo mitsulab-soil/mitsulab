@@ -42,3 +42,11 @@ html:has(.mt-obi){scroll-padding-top:72px}
 .atama:has(.oya) #nav,.atama:has(.oya) #toggle{margin-left:auto}
 @media(max-width:760px){.atama .oya{font-size:18px;padding-right:11px;margin-right:11px}.atama:has(.oya) .sig small{display:none}.atama:has(.oya) .sig{font-size:17px;gap:8px;letter-spacing:.04em}.atama:has(.oya) .sig img{width:30px}}
 @media(max-width:760px){.atama:has(.oya) .sig img{display:none}.atama:has(.oya) #toggle{white-space:nowrap}.atama:has(.oya) .sig{font-size:16px;white-space:nowrap}}
+/* ── 文の右端をそろえる（2026-12-29） */
+/* 二行以上の文は、最後の行のほかは右端まで。題・ひとこと・ボタン・中央ぞろえの短い文は対象外。箱の幅は字の大きさの整数倍にして、字間が開かないように */
+:is(p,li:not(.e),dd,figcaption,blockquote):not(.kan,.ka,.kb_,.kn,.mi,.koe1,.tsugi,.ei),.fuda .ji>span,.hondana a>span:last-child,.nedan span{text-wrap:wrap!important;word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:is(p,li:not(.e),dd,figcaption,blockquote):not(.kan,.ka,.kb_,.kn,.mi,.koe1,.tsugi,.ei,.en,.bu,.fu,.fuku,.tsuzuki p,.chizu p,.chi *,.na p,.s8-go,.mo-fuda p,.air24 *,.hito>figure *,.fk-atama p:not(.hito),.michi404 p,main>header>p,body>p,body>div>p,footer *,nav *),.fuda .ji>span,.hondana a>span:last-child,.nedan span{text-align:justify!important}
+@media(min-width:761px){.mk-contact-form p.mk-note.mk-note{text-align:center!important}}
+/* 英語の論文名の行は、左にそろえるだけ（字間が大きく開くため） */
+:is(li,.fk h3~p):has(>a[href*="doi.org"]:first-child):not(.x_#x_),.refs24 p:not(.x_#x_){text-align:start!important}
+p span[style*=nowrap]{white-space:normal!important}
