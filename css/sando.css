@@ -262,3 +262,8 @@ body .osu.osu:is(:hover,:focus-visible){background:#ffd9c4}.osu.osu:hover::after
 /* ── 名前の下の一言は、「、」で折る（2026-12-29） */
 #kobitachi .kan{word-break:keep-all!important;line-break:strict;overflow-wrap:anywhere;text-wrap:balance!important;text-align:center!important}
 @media(max-width:760px){body.zu_ .towa p:not(.x_#x_){text-align:center!important;width:auto}#kobitachi .ko{left:0;right:0;width:auto;max-width:none;margin:0 auto;padding:0 20px;box-sizing:border-box}}
+/* ── 札のまわりのこびっと：触れると背景が変わる（2026-12-29） */
+.sawaru_{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,48px);height:max(100%,48px);margin:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.sawaru_:focus-visible{outline:2px solid #fbf7ec;outline-offset:2px}
+.ko_:not(.yuku_):has(.sawaru_[aria-pressed=true]){translate:0 -4px}.ko_:not(.yuku_){transition:translate .18s ease-out}.yuku_>i:has(.sawaru_:is(:hover,:focus-visible)){animation-play-state:paused}
+.fkoto:not(#x_#x_){position:absolute;z-index:3;translate:0 -100%;margin:0;font:500 17px/1.55 var(--min);letter-spacing:.04em;color:#fbf7ec;text-shadow:0 0 3px #0a0b09e6,0 1px 10px #0a0b09cc,0 0 22px #0a0b0999;word-break:keep-all!important;overflow-wrap:anywhere;text-wrap:balance!important;pointer-events:none;opacity:0;transition:opacity .35s}.fkoto.on:not(#x_#x_){opacity:1;transition-duration:.12s}
+@media(max-width:1180px){.fkoto:not(#x_#x_){font-size:16px;letter-spacing:.02em}}@media(max-width:760px){.fkoto:not(#x_#x_){font-size:15px;line-height:1.35}}@media(prefers-reduced-motion:reduce){.ko_:not(.yuku_){transition:none}}

@@ -90,7 +90,8 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.
 let m0=0,m1=0,kt=-1e9,ox=0,oy=.45,oz=1.6,lx=.5,ly=.35,kaeri=0;
 const RAD=n=>{const x=Math.max(0,n-kt)/1000;return yasumu?99:x*x*7.5+x*3.2};
 const moto=(px,py)=>{const a=ari();const q=[(px-a[0])/a[2],(py-a[1])/a[3]],z=Math.min(6,Math.max(1,.495/Math.max(.08,q[1]-HOR)));ox=(q[0]-.5)*a[2]/a[3]*z;oy=(q[1]-HOR)*z;oz=z};
-window.SANDO={hello(m,px,py){if(m===m1)return;const n=performance.now();if(RAD(n)>9||1){m0=m1}m1=m;kt=n;th=n;moto(px??W/2,py??H*.85);ugo=1;R.classList.toggle('kawatta',!!m)},modoru(px,py){this.hello(0,px,py)},get ima(){return m1},yure(){th=performance.now()}};
+let koori=0,Tk=0,Td=0;/* nokosu＝札の章で、背景だけを変えている間 */
+window.SANDO={nokosu:0,hello(m,px,py){if(m===m1)return;koori=0;const n=performance.now();if(RAD(n)>9||1){m0=m1}m1=m;kt=n;th=n;moto(px??W/2,py??H*.85);ugo=1;R.classList.toggle('kawatta',!!m)},modoru(px,py){this.hello(0,px,py)},get ima(){return m1},yure(){th=performance.now()}};
 const ari=()=>{const b=E.hare?.b||(SP?.5:1.6),k=Math.max(W/b,H);return[(W-b*k)/2,(H-k)/2,b*k,k]};
 let px=0,py=0,qx=0,qy=0;addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;sawa=performance.now();if(e.pointerType==='touch')return;px=e.clientX/W-.5;py=e.clientY/H-.5},{passive:true});let sawa=-1e9,gx=0,gy=0;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -107,11 +108,11 @@ const wa=n=>{requestAnimationFrame(wa);if(document.hidden){mt=0;return}const dt=
  const s=SHO[i],z=SHO[i+1]||s,a0=i?.52-Y[i]:-Y[0],a1=(SHO[i+1]?Y[i+1]:Y[i]+s.e.offsetHeight/vh)-.52,su=cl(a0/Math.max(.01,a0+a1)),mz=(a,b)=>a+(b-a)*su,yuku=cl(scrollY/Math.max(1,document.documentElement.scrollHeight-vh));
  const r1=T1?Y[0]+T1.offsetHeight/vh:-9;
  vx=mo(vx,E.yuu?.ok?mz(s.x,z.x):0,5);vg=mo(vg,mz(s.g,z.g),5);vz=mo(vz,yasumu?0:.05*ss(0,1,scrollY/vh)+.10*yuku,7);
- if((m0||m1)&&(!T1||r1<.62)){m0=m1=0;kt=-1e9;R.classList.remove('kawatta')}const ta=RAD(n),yu=ta<34&&m0!==m1;if(!yu)m0=m1;const ugoku=yu||m1;
- let q=0;Ja.fill(0);for(const e of m1?KW():JI){const g=e.getBoundingClientRect();if(g.bottom<-120||g.top>vh+120||!g.width)continue;if(q<4){Jr.set([g.left,g.top,g.right,g.bottom],q*4);Ja[q++]=m1?2:e.parentNode===T1?.72:1}else{const o=12;Jr[o]=Math.min(Jr[o],g.left);Jr[o+1]=Math.min(Jr[o+1],g.top);Jr[o+2]=Math.max(Jr[o+2],g.right);Jr[o+3]=Math.max(Jr[o+3],g.bottom)}}
+ if((m0||m1)&&!SANDO.nokosu&&(!T1||r1<.62)){m0=m1=0;kt=-1e9;R.classList.remove('kawatta')}const ta=RAD(n),yu=ta<34&&m0!==m1;if(!yu)m0=m1;if(!yu&&!m1)SANDO.nokosu=0;const NK=SANDO.nokosu;let ugoku=yu||m1;if(NK&&SP&&m1&&!yu&&!yasumu){const x=n/1000-Td;if(!koori&&n-kt>5000&&(m1!==2||Math.abs(x*.36%1-.92)<.03)){koori=1;Tk=x}if(koori){Td=n/1000-Tk;ugoku=0}}
+ let q=0;Ja.fill(0);for(const e of m1&&!NK?KW():JI){const g=e.getBoundingClientRect();if(g.bottom<-120||g.top>vh+120||!g.width)continue;if(q<4){Jr.set([g.left,g.top,g.right,g.bottom],q*4);Ja[q++]=m1&&!NK?2:e.parentNode===T1?.72:1}else{const o=12;Jr[o]=Math.min(Jr[o],g.left);Jr[o+1]=Math.min(Jr[o+1],g.top);Jr[o+2]=Math.max(Jr[o+2],g.right);Jr[o+3]=Math.max(Jr[o+3],g.bottom)}}
  const k=[qx.toFixed(3),qy.toFixed(3),vg.toFixed(3),vx.toFixed(3),vz.toFixed(4),W,H,E.yuu?.ok,q&&scrollY|0,m1].join();const MD=(window.SANDO.mado||[]).slice(0,20),bubun=!ugoku&&!ugo&&k===mae;if(bubun&&!MD.length&&!mdm.length)return;mae=k;ugo=0;
  const a=ari();if(n-sawa>2600){gx=mo(gx,W*(.5+.30*Math.sin(n/2300)),1.6);gy=mo(gy,H*(.40+.14*Math.sin(n/1700)),1.6)}else{gx=mo(gx,lx,9);gy=mo(gy,ly,9)}
- const g=yasumu?0:1,t=[E.hare,E.yuu?.ok?E.yuu:E.hare],T=yasumu?3:n/1000%3600;[t[0].c,t[0].d,t[1].c,t[1].d].forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x)});
+ const g=yasumu?0:1,t=[E.hare,E.yuu?.ok?E.yuu:E.hare],T=yasumu?3:(n/1000-Td)%3600;[t[0].c,t[0].d,t[1].c,t[1].d].forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x)});
  const kyo=u=>{gl.uniform2f(u.V,W,H);gl.uniform1f(u.r,r);gl.uniform1f(u.T,T);gl.uniform1f(u.X,vx);gl.uniform1f(u.Kg,vg);gl.uniform4f(u.A,...a);gl.uniform3f(u.K,qx*.022*g,qy*.010*g,vz);gl.uniform4fv(u.J,Jr);gl.uniform1fv(u.Ja,Ja);gl.uniform1i(u.C0,0);gl.uniform1i(u.D0,1);gl.uniform1i(u.C1,2);gl.uniform1i(u.D1,3)};
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindVertexArray(va);{const u=Km.u;gl.useProgram(Km.p);kyo(u);gl.uniform4f(u.O,ox,oy,oz,ta);gl.uniform2i(u.M,m0,m1);gl.uniform4f(u.Q,(gx-a[0])/a[2],(gy-a[1])/a[3],0,1);gl.uniform1i(u.Nn,MD.length);if(MD.length)gl.uniform4fv(u.N,MD.flatMap(q=>[q.x,q.y,q.r,q.m]));
   /* 景色が止まっている間は、窓のまわりだけを描き直す（軽い） */
