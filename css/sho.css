@@ -4,11 +4,6 @@
 body.iri .sho>header h2+p{margin-top:14px}body.iri .sho>header{margin-bottom:0}body.iri :is(#member,#profile)>header{margin-bottom:clamp(18px,2vw,30px)}.hoka a,#contact a:not(.osu){position:relative}.hoka a::before,#contact a:not(.osu)::before{content:"";position:absolute;inset:-12px -4px}
 body.iri .fudas,body.iri .hondana{padding-top:clamp(56px,6.6svh,68px)}
 body.iri .tsugi{margin-top:40px}body.iri .tsugi.chii{margin-top:14px}body.iri .hoka{margin-top:34px}body.iri .hoka+.tsugi{margin-top:30px}
-/* ボタン：生成りの地に、細い矢印の線（案6 と同じ） */
-.sho .osu,.fukami .osu,.s8-go a.osu{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:56px;padding:10px 30px;border:0;border-radius:0;background:#f7f1e6;color:#2b2c38;font:400 18px/1.5 var(--min);letter-spacing:.08em;text-decoration:none;text-shadow:none;white-space:nowrap;box-shadow:0 10px 26px -10px #10101a99;transition:background .1s}
-body.iri .osu{font-size:18px}
-.osu::after{content:"";flex:none;width:38px;height:9px;margin-top:-6px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat,linear-gradient(38deg,#0000 calc(50% - .6px),currentColor 0 calc(50% + .6px),#0000 0) 100% 100%/9px 7px no-repeat;transition:width .3s cubic-bezier(.2,.7,.2,1)}
-.osu:is(:hover,:focus-visible){background:#ffd9c4!important}.osu:hover::after{width:50px}
 /* 世界のひろげかた：文だけの一画面。PC は縦書き、スマホは横書き（案6 と同じ） */
 #sengen{position:relative;z-index:2;box-sizing:border-box;max-width:none;min-height:100svh;padding:112px var(--yo) 40px;display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;gap:clamp(34px,3.5vw,70px);--dai:clamp(30px,2.9vw,50px);--chii:14.5px;font:500 clamp(16px,calc((100svh - 172px)/39.2),21px)/2.15 var(--min);letter-spacing:.05em;text-shadow:0 0 3px #0a0b09cc,0 1px 10px #0a0b09cc,0 0 26px #0a0b0999}
 #sengen>*{writing-mode:vertical-rl;height:min(calc(100svh - 152px),39.2em)}
@@ -24,7 +19,6 @@ body.iri .hondana{--p:clamp(10px,1.3vw,20px)}
  body.iri .sho>header h2+p{margin-top:10px}body.iri #kenkyu>header{padding-bottom:0}body.iri .fudas,body.iri .hondana{padding-top:58px}
  /* 二枚目からの上のふちには、こびっとを出さない（上の札の字に重なるため） */
  :is(.fudas,.hondana)>li:nth-child(n+2) .ko_{display:none}
- .sho .osu,.fukami .osu,.s8-go a.osu{min-height:54px;padding:8px 26px;font-size:17px;letter-spacing:.06em;gap:14px}body.iri .osu{font-size:17px}
  #sengen .pc{display:none}#sengen{display:block;padding:82px 27px 12px;--dai:26px;--chii:12.5px;font-size:15px;line-height:1.7;letter-spacing:.02em}
  #sengen>*{writing-mode:horizontal-tb;height:auto}#sengen .ei{margin:0;padding:0;letter-spacing:.04em}body.iri #sengen h2{font-size:26px;line-height:1.4;letter-spacing:.1em}
  #sengen .mf{margin-top:12px}#sengen :is(.mf,.hi1) p+p,#sengen .hi1{margin:11px 0 0}#sengen .mu{margin-top:14px}#sengen .mu b{font-size:inherit;letter-spacing:.01em}#sengen .mu>b{font-size:min(16px,4.2vw);white-space:nowrap}#sengen .mu .bk{display:inline}#sengen .mu span{margin:0;letter-spacing:.06em}}
